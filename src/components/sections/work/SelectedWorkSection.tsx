@@ -8,6 +8,7 @@ import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { WorkContent } from "@/data/types";
 import { ArrowUpRight } from "lucide-react";
+import { useParams } from "next/navigation";
 
 interface SelectedWorkSectionProps {
   content: WorkContent["selectedWork"];
@@ -15,6 +16,8 @@ interface SelectedWorkSectionProps {
 
 export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const params = useParams();
+  const lang = params?.lang || "ar";
 
   useGsap((gsap) => {
     if (!sectionRef.current) return;
@@ -100,7 +103,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                     className="w-full h-full relative rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-[16/10] group cursor-pointer animate-float shadow-xl shadow-brand-black/20"
                     style={{ animationDelay: `${index * 1.8}s` }}
                   >
-                    <Link href={project.caseStudyLink || "#"} className="block w-full h-full">
+                    <Link href={`/${lang}/work/${project.slug}`} className="block w-full h-full relative">
                       <div className="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors duration-500 z-10" />
                       <Image
                         src={project.image}
@@ -164,7 +167,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                   {/* CTA */}
                   <div>
                     <Link 
-                      href={project.caseStudyLink || "#"} 
+                      href={`/${lang}/work/${project.slug}`} 
                       className="inline-flex items-center gap-2 text-lg font-bold text-brand-white group/cta transition-colors hover:text-brand-orange"
                     >
                       {project.ctaText}

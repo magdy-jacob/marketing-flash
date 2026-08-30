@@ -68,7 +68,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
     <>
       <header
         ref={headerRef}
-        className="fixed top-0 left-0 right-0 z-50 bg-[#F8F7F4] border-b border-[#f0f0f0] transition-colors duration-300"
+        className="fixed top-0 left-0 right-0 z-50 bg-[#fff8e7] border-b border-[#f0f0f0] transition-colors duration-300"
       >
         <Container className="flex items-center justify-between h-20 lg:h-24 relative">
           

@@ -4,13 +4,15 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { WorkContent } from "@/data/types";
+import { ProcessContent } from "@/data/types";
+import { ArrowRight } from "lucide-react";
 
 interface WorkProcessSectionProps {
-  content: WorkContent["processAfterPublishing"];
+  content: ProcessContent;
+  showArrows?: boolean;
 }
 
-export const WorkProcessSection = ({ content }: WorkProcessSectionProps) => {
+export const WorkProcessSection = ({ content, showArrows = false }: WorkProcessSectionProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
@@ -76,6 +78,37 @@ export const WorkProcessSection = ({ content }: WorkProcessSectionProps) => {
         );
       });
       
+      // Arrows animate
+      if (showArrows) {
+        const desktopArrows = gsap.utils.toArray<HTMLElement>(".process-arrow-desktop");
+        const mobileArrows = gsap.utils.toArray<HTMLElement>(".process-arrow-mobile");
+        
+        const animateArrows = (arrows: HTMLElement[]) => {
+          arrows.forEach((arrow, index) => {
+            gsap.fromTo(arrow,
+              { opacity: 0, scale: 0.8 },
+              { 
+                opacity: 1, 
+                scale: 1,
+                duration: 0.6, 
+                ease: "back.out(1.5)",
+                scrollTrigger: {
+                  trigger: stages[index],
+                  start: "top 75%",
+                  toggleActions: "play reverse play reverse",
+                }
+              }
+            );
+          });
+        };
+        
+        if (isDesktop) {
+          animateArrows(desktopArrows);
+        } else {
+          animateArrows(mobileArrows);
+        }
+      }
+      
       // Transition text
       if (content.transition) {
         gsap.fromTo(".process-transition-text",
@@ -97,7 +130,7 @@ export const WorkProcessSection = ({ content }: WorkProcessSectionProps) => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [content.transition]);
+  }, [content.transition, showArrows]);
 
   return (
     <Section ref={sectionRef} className="bg-[#f0f0f0] py-24 lg:py-40 relative overflow-hidden" noContainer>
@@ -118,13 +151,37 @@ export const WorkProcessSection = ({ content }: WorkProcessSectionProps) => {
             ref={lineRef} 
             className="hidden lg:block absolute top-[40%] ltr:left-0 rtl:right-0 h-[2px] bg-brand-orange/40 z-0 ltr:origin-left rtl:origin-right" 
             style={{ width: "100%" }} 
-          />
+          >
+            {showArrows && content.steps.slice(0, -1).map((_, i) => (
+              <div 
+                key={i} 
+                className="process-arrow-desktop absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-brand-orange bg-[#f0f0f0] w-10 h-10 rounded-full border-2 border-brand-orange/20"
+                style={{ 
+                  left: `calc(${(i + 1) * (100 / content.steps.length)}% - 1.25rem)` 
+                }}
+              >
+                <ArrowRight className="w-5 h-5 ltr:rotate-0 rtl:rotate-180" />
+              </div>
+            ))}
+          </div>
           
           {/* Connecting Line - Mobile (Vertical) */}
           <div 
             ref={mobileLineRef} 
             className="block lg:hidden absolute top-0 ltr:left-[1.875rem] rtl:right-[1.875rem] bottom-0 w-[2px] bg-brand-orange/40 z-0 origin-top" 
-          />
+          >
+            {showArrows && content.steps.slice(0, -1).map((_, i) => (
+              <div 
+                key={i} 
+                className="process-arrow-mobile absolute ltr:-left-[1.125rem] rtl:-right-[1.125rem] flex items-center justify-center text-brand-orange bg-[#f0f0f0] w-9 h-9 rounded-full border-2 border-brand-orange/20"
+                style={{ 
+                  top: `calc(${(i + 1) * (100 / content.steps.length)}% - 1.125rem)` 
+                }}
+              >
+                <ArrowRight className="w-4 h-4 rotate-90" />
+              </div>
+            ))}
+          </div>
 
           {/* Cards Container */}
           <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-start gap-12 lg:gap-8 relative z-10 ltr:pl-16 rtl:pr-16 lg:ltr:pl-0 lg:rtl:pr-0">

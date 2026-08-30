@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Tajawal, Bricolage_Grotesque } from "next/font/google";
+import { Alexandria, Bricolage_Grotesque } from "next/font/google";
 import "../globals.css";
 
-const tajawal = Tajawal({
+const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-tajawal",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-alexandria",
 });
 
 const bricolage = Bricolage_Grotesque({
@@ -14,7 +14,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Creative Marketing Agency",
+  title: "Marketing Flash",
   description: "Premium Arabic Creative Marketing Agency",
 };
 
@@ -30,7 +30,7 @@ export default async function RootLayout({
   const dir = lang === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={lang} dir={dir} className={`${tajawal.variable} ${bricolage.variable} antialiased`}>
+    <html lang={lang} dir={dir} className={`${alexandria.variable} ${bricolage.variable} antialiased`}>
       <body suppressHydrationWarning className="min-h-screen bg-brand-white text-brand-black flex flex-col font-sans selection:bg-brand-orange selection:text-white overflow-x-hidden">
         {children}
       </body>

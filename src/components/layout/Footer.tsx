@@ -39,7 +39,7 @@ export function Footer({ content, lang }: FooterProps) {
   }, []);
 
   return (
-    <footer ref={footerRef} className="bg-[#F8F7F4] pt-24 pb-8 lg:pt-32 lg:pb-12 mt-auto overflow-hidden">
+    <footer ref={footerRef} className="bg-[#fff8e7] pt-24 pb-8 lg:pt-32 lg:pb-12 mt-auto overflow-hidden">
       <Container>
         <div className="flex flex-col items-center justify-center text-center w-full max-w-2xl mx-auto">
           

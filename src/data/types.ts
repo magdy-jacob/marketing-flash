@@ -338,6 +338,51 @@ export interface WorkProcessStep {
   description?: string;
 }
 
+export interface CreativeDirection {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface DesignGalleryItem {
+  image: string;
+  label?: string;
+  alt?: string;
+}
+
+export interface ReelItem {
+  image: string;
+  title?: string;
+  metrics?: {
+    value: string;
+    label: string;
+  }[];
+}
+
+export interface MetaPerformance {
+  screenshots: string[];
+  metrics?: {
+    value: string;
+    label: string;
+  }[];
+}
+
+export interface Testimonial {
+  quote: string;
+  image?: string;
+  name: string;
+  role: string;
+  company: string;
+  logo?: string;
+}
+
+export interface ProcessContent {
+  headlineLine1: string;
+  headlineLine2: string;
+  steps: WorkProcessStep[];
+  transition?: string;
+}
+
 export interface BrandSystemNode {
   number: string;
   title: string;
@@ -345,16 +390,47 @@ export interface BrandSystemNode {
 }
 
 export interface WorkProject {
+  slug: string;
   number: string;
   client: string;
+  clientLogo?: string;
+  industry: string;
   category: string;
   title: string;
+  summary: string;
   description: string;
+  timeline: string;
+  market: string;
   services: string[];
   result?: string;
   image: string;
-  caseStudyLink?: string;
   ctaText: string;
+  problem: {
+    title: string;
+    content: string;
+    image?: string;
+  };
+  discovery: {
+    title: string;
+    insights: {
+      value: string;
+      label: string;
+    }[];
+  };
+  solutionProcess: ProcessContent;
+  creativeDirections?: CreativeDirection[];
+  designGallery?: DesignGalleryItem[];
+  reels?: ReelItem[];
+  metaPerformance?: MetaPerformance;
+  results?: {
+    heading: string;
+    metrics: {
+      value: string;
+      label: string;
+      highlighted?: boolean;
+    }[];
+  };
+  testimonials?: Testimonial[];
 }
 
 export interface WorkContent {
@@ -369,12 +445,7 @@ export interface WorkContent {
     ctaSecondaryLink: string;
     image: string;
   };
-  processAfterPublishing: {
-    headlineLine1: string;
-    headlineLine2: string;
-    steps: WorkProcessStep[];
-    transition?: string;
-  };
+  processAfterPublishing: ProcessContent;
   brandSystem: {
     heading: string;
     centerLabel: string;

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-bricolage), var(--font-tajawal), "Arial", "Helvetica", sans-serif;
+  --font-sans: var(--font-bricolage), var(--font-alexandria), "Arial", "Helvetica", sans-serif;
 
   /* Brand Colors */
-  --color-brand-black: #0B0D10;
-  --color-brand-white: #F8F7F4;
-  --color-brand-orange: #FF4D00;
-  --color-brand-orange-light: #ff8550;
+  --color-brand-black: #2e363b;
+  --color-brand-white: #fff8e7;
+  --color-brand-orange: #ef8819;
+  --color-brand-orange-light: #f3a148;
   --color-brand-gray: #8C8C8C;
   --color-soft-gray: #f0f0f0;
 
