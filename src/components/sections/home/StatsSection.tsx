@@ -59,8 +59,8 @@ export const StatsSection = ({ content }: StatsSectionProps) => {
           
           <div className="grid grid-cols-2 lg:grid-cols-4 relative">
             
-            {content.items.map((stat, index) => (
-              <div key={stat.id} className="relative flex flex-col items-center justify-center text-center py-8 lg:py-4">
+            {content.metrics.map((stat, index) => (
+              <div key={index} className="relative flex flex-col items-center justify-center text-center py-8 lg:py-4">
                 
                 {/* Metric */}
                 <div className="stat-metric text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] font-black text-[#0B0D10] leading-none mb-3 lg:mb-4 tracking-tighter">
@@ -73,7 +73,7 @@ export const StatsSection = ({ content }: StatsSectionProps) => {
                 </div>
 
                 {/* Vertical Divider (Desktop) */}
-                {index !== content.items.length - 1 && (
+                {index !== content.metrics.length - 1 && (
                   <div className="stat-divider hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-24 bg-[#f0f0f0]" />
                 )}
 
