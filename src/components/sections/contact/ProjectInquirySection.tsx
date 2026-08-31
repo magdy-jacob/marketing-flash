@@ -6,6 +6,8 @@ import { Container } from "@/components/layout/Container";
 import { ContactContent, Locale } from "@/data/types";
 import { useGsap } from "@/hooks/useGsap";
 import Link from "next/link";
+import { useEffect } from "react";
+import { trackFormStart, trackFormStep, trackFormAbandon, trackLead } from "@/lib/analytics";
 
 interface ProjectInquirySectionProps {
   content: ContactContent["inquiry"];
@@ -51,6 +53,25 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
     );
   }, [currentStep, isSubmitted]);
 
+  // Track Form Abandonment
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      if (currentStep > 0 && !isSubmitted) {
+        trackFormAbandon(currentStep, lang);
+      }
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      // Track on component unmount (client-side navigation)
+      if (currentStep > 0 && !isSubmitted) {
+        // Debounce or just fire it; strict mode will fire this in dev, but it's internal analytics
+        trackFormAbandon(currentStep, lang);
+      }
+    };
+  }, [currentStep, isSubmitted, lang]);
+
   const validateStep = (step: number) => {
     const newErrors: Record<string, string> = {};
     let isValid = true;
@@ -91,14 +112,30 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
 
   const handleNext = () => {
     if (validateStep(currentStep)) {
+      if (currentStep === 0) {
+        trackFormStart(lang);
+      }
+
       if (currentStep < 5) {
-        setCurrentStep((prev) => prev + 1);
+        const nextStep = currentStep + 1;
+        trackFormStep(nextStep, content.stepsTitles[nextStep], lang);
+
+        setCurrentStep(nextStep);
         window.scrollTo({
           top: formRef.current?.offsetTop ? formRef.current.offsetTop - 100 : 0,
           behavior: 'smooth'
         });
       } else {
-        setIsSubmitted(true);
+        if (!isSubmitted) {
+          trackLead({
+            industry: formData.industry,
+            timeline: formData.timeline,
+            budget: formData.budget,
+            primary_services: formData.primaryServices,
+            contact_method: formData.contactMethod
+          }, lang);
+          setIsSubmitted(true);
+        }
       }
     }
   };

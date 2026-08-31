@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { ContactContent } from "@/data/types";
 import { StepBubbleFlow } from "@/components/ui/StepBubbleFlow";
 import { useGsap } from "@/hooks/useGsap";
+import { trackContact, trackWhatsAppClick } from "@/lib/analytics";
 
 interface ContactInfoSectionProps {
   content: Pick<ContactContent, "process" | "contactInfo">;
@@ -144,6 +145,14 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
                   href={detail.url}
                   target={detail.icon === "whatsapp" ? "_blank" : undefined}
                   rel={detail.icon === "whatsapp" ? "noopener noreferrer" : undefined}
+                  onClick={() => {
+                    const lang = typeof window !== "undefined" && window.location.pathname.startsWith("/en") ? "en" : "ar";
+                    if (detail.icon === "whatsapp") {
+                      trackWhatsAppClick("contact_page", lang);
+                    } else if (detail.icon === "phone" || detail.icon === "email") {
+                      trackContact(detail.icon, "contact_page", lang);
+                    }
+                  }}
                   className="contact-detail-item group flex items-start gap-6 p-4 -ml-4 rounded-[4px] hover:bg-brand-white transition-colors duration-300"
                 >
                   <div className="w-12 h-12 shrink-0 bg-white border border-gray-dark rounded-full flex items-center justify-center text-brand-black group-hover:border-brand-orange group-hover:text-brand-orange transition-colors duration-300">

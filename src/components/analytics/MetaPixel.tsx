@@ -13,33 +13,29 @@ declare global {
 
 const FB_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
-// Reusable Meta tracking utilities
-export const trackPageView = () => {
-  if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    window.fbq("track", "PageView");
-  }
-};
-
-export const trackMetaEvent = (eventName: string, options?: any) => {
-  if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    window.fbq("track", eventName, options);
-  }
-};
+import { trackPageView, captureUtms } from "@/lib/analytics";
 
 let lastTrackedUrl = "";
+let utmsCaptured = false;
 
 function MetaPixelInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    if (typeof window !== "undefined" && !utmsCaptured) {
+      captureUtms();
+      utmsCaptured = true;
+    }
+
     if (!FB_PIXEL_ID) return;
 
     const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
     if (lastTrackedUrl === url) return;
     lastTrackedUrl = url;
 
-    trackPageView();
+    const language = pathname.startsWith("/ar") ? "ar" : "en";
+    trackPageView(url, language);
   }, [pathname, searchParams]);
 
   return null;

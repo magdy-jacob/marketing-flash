@@ -19,6 +19,7 @@ import { getPageContent } from "@/i18n/getContent";
 import { Locale, WorkContent, NavigationContent, FooterContent } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CaseStudyTracker } from "@/components/analytics/CaseStudyTracker";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -124,6 +125,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <Navbar currentLang={lang} content={navContent} />
       
       <main className="flex-1 w-full bg-brand-white ">
+        <CaseStudyTracker project={project} lang={lang} />
         <CaseStudyHeroSection project={project} lang={lang} />
         <ProjectInformationSection project={project} lang={lang} />
         <CaseStudyProblemSection project={project} lang={lang} />
