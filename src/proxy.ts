@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 const locales = ['ar', 'en']
 const defaultLocale = 'ar'
  
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // Check if there is any supported locale in the pathname
   const pathname = request.nextUrl.pathname
   

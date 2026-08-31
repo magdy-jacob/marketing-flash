@@ -22,6 +22,16 @@ interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
 }
 
+export async function generateStaticParams() {
+  const arProjects = (getPageContent("work", "ar") as WorkContent).selectedWork.projects;
+  const enProjects = (getPageContent("work", "en") as WorkContent).selectedWork.projects;
+  
+  const arParams = arProjects.map((p) => ({ lang: "ar", slug: p.slug }));
+  const enParams = enProjects.map((p) => ({ lang: "en", slug: p.slug }));
+  
+  return [...arParams, ...enParams];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;

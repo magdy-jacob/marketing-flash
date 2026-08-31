@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   description: "Premium Arabic Creative Marketing Agency",
 };
 
+export function generateStaticParams() {
+  return [{ lang: "ar" }, { lang: "en" }];
+}
+
 export default async function RootLayout({
   children,
   params,
