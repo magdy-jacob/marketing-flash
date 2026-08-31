@@ -54,7 +54,7 @@ export const CaseStudyDesignGallery = ({ content, lang }: CaseStudyDesignGallery
           
           <div className="gallery-heading text-center flex flex-col items-center">
             <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight text-brand-black leading-tight">
-              {lang === 'ar' ? 'التصميم اللي اتعمل.' : 'The Design Work.'}
+              {lang === 'ar' ? 'هنا التصميم اللي اتعمل.' : 'The Design Work.'}
             </h2>
           </div>
           
