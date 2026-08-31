@@ -13,6 +13,7 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
 });
 
+import { Analytics } from '@vercel/analytics/next';
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -59,6 +60,7 @@ export default async function RootLayout({
         <JsonLd data={orgSchema} />
         {children}
         <MetaPixel />
+        <Analytics />
       </body>
     </html>
   );
