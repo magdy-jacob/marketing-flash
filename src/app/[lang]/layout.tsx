@@ -13,6 +13,7 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
 });
 
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default async function RootLayout({
       <body suppressHydrationWarning className="min-h-screen bg-brand-white text-brand-black flex flex-col font-sans selection:bg-brand-orange selection:text-white overflow-x-hidden">
         <JsonLd data={orgSchema} />
         {children}
+        <MetaPixel />
       </body>
     </html>
   );
