@@ -15,6 +15,8 @@ const bricolage = Bricolage_Grotesque({
 
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar"),
@@ -59,6 +61,8 @@ export default async function RootLayout({
         <JsonLd data={orgSchema} />
         {children}
         <MetaPixel />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
