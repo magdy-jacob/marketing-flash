@@ -1,15 +1,17 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/home/HeroSection";
-import { IntroSection } from "@/components/sections/home/IntroSection";
-import { StatementSection } from "@/components/sections/home/StatementSection";
-import { HowWeThinkSection } from "@/components/sections/home/HowWeThinkSection";
-import { ServicesSection } from "@/components/sections/home/ServicesSection";
-import { WorkSection } from "@/components/sections/home/WorkSection";
-import { TeamSection } from "@/components/sections/home/TeamSection";
-import { AboutResultsSection } from "@/components/sections/about/AboutResultsSection";
-import { FinalStatementSection } from "@/components/sections/home/FinalStatementSection";
-import { CtaSection } from "@/components/sections/home/CtaSection";
+import dynamic from "next/dynamic";
+
+const IntroSection = dynamic(() => import("@/components/sections/home/IntroSection").then(mod => mod.IntroSection));
+const StatementSection = dynamic(() => import("@/components/sections/home/StatementSection").then(mod => mod.StatementSection));
+const HowWeThinkSection = dynamic(() => import("@/components/sections/home/HowWeThinkSection").then(mod => mod.HowWeThinkSection));
+const ServicesSection = dynamic(() => import("@/components/sections/home/ServicesSection").then(mod => mod.ServicesSection));
+const WorkSection = dynamic(() => import("@/components/sections/home/WorkSection").then(mod => mod.WorkSection));
+const TeamSection = dynamic(() => import("@/components/sections/home/TeamSection").then(mod => mod.TeamSection));
+const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
+const FinalStatementSection = dynamic(() => import("@/components/sections/home/FinalStatementSection").then(mod => mod.FinalStatementSection));
+const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, HomeContent, NavigationContent, FooterContent } from "@/data/types";
 
@@ -25,7 +27,7 @@ export default async function Home({
   const footerContent = getPageContent("footer", lang) as FooterContent;
 
   return (
-    <main className="flex flex-col min-h-screen">
+    <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
       <HeroSection content={homeContent.hero} />
       <IntroSection content={homeContent.intro} />

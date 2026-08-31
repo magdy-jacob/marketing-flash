@@ -70,7 +70,7 @@ export const StepBubbleFlow = ({ steps }: StepBubbleFlowProps) => {
           <div key={idx} className="process-item flex flex-col items-center flex-1 relative text-center">
             
             {/* Step Marker */}
-            <div className="w-20 h-20 bg-brand-white border-4 border-[#F6F5F2] rounded-full flex items-center justify-center shadow-sm mb-6 relative z-10 group">
+            <div className="w-20 h-20 bg-brand-white border-4 border-gray-50 rounded-full flex items-center justify-center shadow-sm mb-6 relative z-10 group">
               <div className="w-3 h-3 bg-brand-black rounded-full group-hover:bg-brand-orange transition-colors duration-300" />
               <span className="absolute -top-8 font-sans font-black text-brand-orange/30 text-2xl select-none" dir="ltr">{step.num}</span>
             </div>

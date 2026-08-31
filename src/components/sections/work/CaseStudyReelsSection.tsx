@@ -69,20 +69,15 @@ export const CaseStudyReelsSection = ({ content, lang }: CaseStudyReelsSectionPr
   const supportingReels = content.slice(1, 3);
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-40 bg-[#0A0D14] text-brand-white">
+    <Section ref={sectionRef} className="py-24 lg:py-40 bg-brand-black-section text-brand-white">
       <Container>
         <div className="flex flex-col gap-16 lg:gap-24">
           
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 justify-between items-start">
             <div className="max-w-2xl">
-              <div className="reels-chapter flex items-center gap-4 mb-6">
-                <div className="h-[2px] w-8 bg-brand-orange"></div>
-                <span className="text-sm md:text-base font-bold tracking-widest text-brand-orange uppercase">
-                  06 / {lang === 'ar' ? 'نتائج المحتوى المرئي' : 'Video Performance'}
-                </span>
-              </div>
+              
               <h2 className="reels-heading text-4xl md:text-5xl lg:text-7xl font-black text-brand-white leading-tight">
-                {lang === 'ar' ? 'من الكرياتيف...' : 'From Creative...'}
+                {lang === 'ar' ? 'من الكريتيف...' : 'From Creative...'}
                 <br />
                 <span className="text-brand-orange">{lang === 'ar' ? 'للنتيجة.' : 'To Result.'}</span>
               </h2>
@@ -109,7 +104,7 @@ export const CaseStudyReelsSection = ({ content, lang }: CaseStudyReelsSectionPr
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D14]/90 via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-black-section/90 via-transparent to-transparent"></div>
                   
                   <div className="absolute bottom-0 left-0 right-0 p-8 flex flex-col gap-6">
                     {mainReel.metrics && mainReel.metrics.map((metric, idx) => (

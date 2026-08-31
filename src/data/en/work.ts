@@ -148,10 +148,12 @@ export const workContent: WorkContent = {
         results: {
           heading: "Results beyond expectations.",
           metrics: [
-            { value: "45%", label: "Engagement" },
+            { value: "50+", label: "Projects" },
             { value: "4.2M", label: "Views" },
-            { value: "3X", label: "ROI", highlighted: true }
+            { value: "+85%", label: "Engagement Increase" },
+            { value: "3X", label: "Return" }
           ]
+
         },
         testimonials: [
           {
@@ -261,10 +263,12 @@ export const workContent: WorkContent = {
         results: {
           heading: "Results beyond expectations.",
           metrics: [
-            { value: "45%", label: "Engagement" },
+            { value: "50+", label: "Projects" },
             { value: "4.2M", label: "Views" },
-            { value: "3X", label: "ROI", highlighted: true }
+            { value: "+85%", label: "Engagement Increase" },
+            { value: "3X", label: "Return" }
           ]
+
         },
         testimonials: [
           {
@@ -374,9 +378,10 @@ export const workContent: WorkContent = {
         results: {
           heading: "Results beyond expectations.",
           metrics: [
-            { value: "45%", label: "Engagement" },
+            { value: "50+", label: "Projects" },
             { value: "4.2M", label: "Views" },
-            { value: "3X", label: "ROI", highlighted: true }
+            { value: "+85%", label: "Engagement Increase" },
+            { value: "3X", label: "Return" }
           ]
         },
         testimonials: [

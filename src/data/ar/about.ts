@@ -119,6 +119,8 @@ export const aboutContent: AboutContent = {
         value: "50+",
         label: "مشروع تم تسليمه",
       },
+      { value: "4.2M", label: "مشاهدة" },
+
     ],
   },
   memory: {

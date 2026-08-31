@@ -147,7 +147,7 @@ export const AboutOurStorySection = ({ content }: AboutOurStorySectionProps) => 
             </div>
 
             {/* Brand Idea Graphic */}
-            <div className="brand-idea-container mt-20 lg:mt-32 max-w-sm bg-[#F0EFEC] p-8 lg:p-12 border border-brand-black/5 relative">
+            <div className="brand-idea-container mt-20 lg:mt-32 max-w-sm bg-gray-100 p-8 lg:p-12 border border-brand-black/5 relative">
               <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-brand-orange -mt-1 -mr-1" />
               
               <div className="flex flex-col items-center justify-center text-center gap-4">

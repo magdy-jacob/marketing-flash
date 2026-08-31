@@ -3,16 +3,18 @@ import { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CaseStudyHeroSection } from "@/components/sections/work/CaseStudyHeroSection";
-import { ProjectInformationSection } from "@/components/sections/work/ProjectInformationSection";
-import { CaseStudyProblemSection } from "@/components/sections/work/CaseStudyProblemSection";
-import { WorkProcessSection } from "@/components/sections/work/WorkProcessSection";
-import { CaseStudyCreativeDirections } from "@/components/sections/work/CaseStudyCreativeDirections";
-import { CaseStudyDesignGallery } from "@/components/sections/work/CaseStudyDesignGallery";
-import { CaseStudyReelsSection } from "@/components/sections/work/CaseStudyReelsSection";
-import { CaseStudyMetaSection } from "@/components/sections/work/CaseStudyMetaSection";
-import { WorkResultsSection } from "@/components/sections/work/WorkResultsSection";
-import { CaseStudyTestimonialSlider } from "@/components/sections/work/CaseStudyTestimonialSlider";
-import { RelatedProjectsSection } from "@/components/sections/work/RelatedProjectsSection";
+import dynamic from "next/dynamic";
+
+const ProjectInformationSection = dynamic(() => import("@/components/sections/work/ProjectInformationSection").then(mod => mod.ProjectInformationSection));
+const CaseStudyProblemSection = dynamic(() => import("@/components/sections/work/CaseStudyProblemSection").then(mod => mod.CaseStudyProblemSection));
+const WorkProcessSection = dynamic(() => import("@/components/sections/work/WorkProcessSection").then(mod => mod.WorkProcessSection));
+const CaseStudyCreativeDirections = dynamic(() => import("@/components/sections/work/CaseStudyCreativeDirections").then(mod => mod.CaseStudyCreativeDirections));
+const CaseStudyDesignGallery = dynamic(() => import("@/components/sections/work/CaseStudyDesignGallery").then(mod => mod.CaseStudyDesignGallery));
+const CaseStudyReelsSection = dynamic(() => import("@/components/sections/work/CaseStudyReelsSection").then(mod => mod.CaseStudyReelsSection));
+const CaseStudyMetaSection = dynamic(() => import("@/components/sections/work/CaseStudyMetaSection").then(mod => mod.CaseStudyMetaSection));
+const WorkResultsSection = dynamic(() => import("@/components/sections/work/WorkResultsSection").then(mod => mod.WorkResultsSection));
+const CaseStudyTestimonialSlider = dynamic(() => import("@/components/sections/work/CaseStudyTestimonialSlider").then(mod => mod.CaseStudyTestimonialSlider));
+const RelatedProjectsSection = dynamic(() => import("@/components/sections/work/RelatedProjectsSection").then(mod => mod.RelatedProjectsSection));
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, WorkContent, NavigationContent, FooterContent } from "@/data/types";
 
@@ -58,7 +60,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     <>
       <Navbar currentLang={lang} content={navContent} />
       
-      <main className="flex-1 w-full bg-[#fff8e7]">
+      <main className="flex-1 w-full bg-brand-white ">
         <CaseStudyHeroSection project={project} lang={lang} />
         <ProjectInformationSection project={project} lang={lang} />
         <CaseStudyProblemSection project={project} lang={lang} />

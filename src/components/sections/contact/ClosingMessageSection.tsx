@@ -41,7 +41,7 @@ export const ClosingMessageSection = ({ content }: ClosingMessageSectionProps) =
   }, []);
 
   return (
-    <Section ref={sectionRef} className="py-29 lg:py-42 bg-[#f0f0f0] w-full" noContainer>
+    <Section ref={sectionRef} className="py-29 lg:py-42 bg-soft-gray w-full" noContainer>
       <Container>
         <div className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
           

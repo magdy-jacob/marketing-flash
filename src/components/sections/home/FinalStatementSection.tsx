@@ -37,7 +37,7 @@ export const FinalStatementSection = ({ content }: FinalStatementSectionProps) =
   }, []);
 
   return (
-    <Section className="py-32 lg:py-48 bg-[#F8F7F4] flex items-center justify-center overflow-hidden">
+    <Section className="py-32 lg:py-48 flex items-center justify-center overflow-hidden">
       <Container>
         <div ref={sectionRef} className="w-full flex flex-col items-center justify-center text-center">
           
@@ -45,10 +45,10 @@ export const FinalStatementSection = ({ content }: FinalStatementSectionProps) =
             <h2 className="fs-line-1 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-brand-black leading-[1.1] tracking-tight">
               {content.line1}
             </h2>
-            <h2 className="fs-line-2 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-[#8C8C8C] leading-[1.1] tracking-tight">
+            <h2 className="fs-line-2 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-brand-gray leading-[1.1] tracking-tight">
               {content.line2}
             </h2>
-            <h2 className="fs-line-3 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-brand-black leading-[1.1] tracking-tight mt-4 lg:mt-8">
+            <h2 className="fs-line-3 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-brand-black leading-[1.1] tracking-tight mt-1 lg:mt-4">
               {content.line3}
             </h2>
             <h2 className="fs-line-4 text-[2.5rem] sm:text-[4rem] lg:text-[6rem] font-black text-brand-orange leading-[1.1] tracking-tight">

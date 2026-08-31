@@ -58,7 +58,7 @@ export const RelatedProjectsSection = ({ currentProjectSlug, allProjects, lang }
   if (relatedProjects.length === 0) return null;
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-32 bg-[#fff8e7]">
+    <Section ref={sectionRef} className="py-24 lg:py-32 bg-brand-white">
       <Container>
         <div className="flex flex-col gap-12 lg:gap-20">
           

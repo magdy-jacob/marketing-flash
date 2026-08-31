@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Alexandria, Bricolage_Grotesque } from "next/font/google";
+import { Zain, Bricolage_Grotesque } from "next/font/google";
 import "../globals.css";
 
-const alexandria = Alexandria({
+const zain = Zain({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-alexandria",
+  weight: ["400", "700", "900"],
+  variable: "--font-zain",
 });
 
 const bricolage = Bricolage_Grotesque({
@@ -30,7 +30,7 @@ export default async function RootLayout({
   const dir = lang === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={lang} dir={dir} className={`${alexandria.variable} ${bricolage.variable} antialiased`}>
+    <html lang={lang} dir={dir} className={`${zain.variable} ${bricolage.variable} antialiased`}>
       <body suppressHydrationWarning className="min-h-screen bg-brand-white text-brand-black flex flex-col font-sans selection:bg-brand-orange selection:text-white overflow-x-hidden">
         {children}
       </body>

@@ -48,7 +48,7 @@ export const CaseStudyDesignGallery = ({ content, lang }: CaseStudyDesignGallery
   if (!content || content.length === 0) return null;
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-32 bg-[#fff8e7]">
+    <Section ref={sectionRef} className="py-24 lg:py-32 bg-brand-white">
       <Container>
         <div className="flex flex-col gap-12 lg:gap-20">
           
@@ -62,7 +62,7 @@ export const CaseStudyDesignGallery = ({ content, lang }: CaseStudyDesignGallery
             {content.map((item, idx) => (
               <div 
                 key={idx} 
-                className="design-item group relative flex flex-col rounded-2xl overflow-hidden border border-brand-black/5 bg-[#F8F7F4]"
+                className="design-item group relative flex flex-col rounded-2xl overflow-hidden border border-brand-black/5 bg-brand-white"
               >
                 <div className="relative w-full aspect-square md:aspect-[4/5] overflow-hidden">
                   <Image 

@@ -64,20 +64,20 @@ export const ServicesSection = ({ content }: ServicesSectionProps) => {
               <span className="services-heading-black block text-brand-black">
                 {content.headlineTop}
               </span>
-              <span className="services-heading-gray block text-[#8C8C8C]">
+              <span className="services-heading-gray block text-brand-gray">
                 {content.headlineBottom}
               </span>
             </h2>
 
             {/* Left: Supporting Text */}
-            <p className="services-desc text-sm lg:text-base text-[#8C8C8C] max-w-[280px] leading-relaxed lg:pb-6 text-start lg:text-start">
+            <p className="services-desc text-sm lg:text-base text-brand-gray max-w-[280px] leading-relaxed lg:pb-6 text-start lg:text-start">
               {content.description}
             </p>
 
           </div>
 
           {/* Divider */}
-          <div className="services-divider w-full h-[1px] bg-[#f0f0f0] mb-24 lg:mb-32 origin-right" />
+          <div className="services-divider w-full h-[1px] bg-soft-gray mb-24 lg:mb-32 origin-right" />
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-20 lg:gap-y-32 gap-x-12">
@@ -97,7 +97,7 @@ export const ServicesSection = ({ content }: ServicesSectionProps) => {
                   </h3>
                   
                   {/* Description */}
-                  <p className="text-sm lg:text-base text-[#8C8C8C] leading-relaxed max-w-[260px] group-hover:text-brand-black/80 transition-colors duration-300">
+                  <p className="text-sm lg:text-base text-brand-gray leading-relaxed max-w-[260px] group-hover:text-brand-black/80 transition-colors duration-300">
                     {service.description}
                   </p>
   

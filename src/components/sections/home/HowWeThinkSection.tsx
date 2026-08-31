@@ -41,7 +41,7 @@ export const HowWeThinkSection = ({ content }: HowWeThinkSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="py-32 lg:py-48 bg-[#f0f0f0] overflow-hidden">
+    <Section ref={sectionRef} noContainer className="py-32 lg:py-48 bg-soft-gray overflow-hidden">
       <Container>
         <div className="relative w-full max-w-7xl mx-auto flex flex-col">
           
@@ -50,7 +50,7 @@ export const HowWeThinkSection = ({ content }: HowWeThinkSectionProps) => {
             <h2 className="process-heading text-4xl sm:text-5xl lg:text-7xl font-extrabold text-brand-black tracking-tight mb-4 lg:mb-6">
               {content.title}
             </h2>
-            <p className="process-desc text-base lg:text-lg text-[#8C8C8C] max-w-md">
+            <p className="process-desc text-base lg:text-lg text-brand-gray max-w-md">
               {content.subtitle}
             </p>
           </div>
@@ -77,7 +77,7 @@ export const HowWeThinkSection = ({ content }: HowWeThinkSectionProps) => {
                     
                     {/* Tiny Visual Marker */}
                     <div className={`process-marker relative z-20 w-3 h-3 rounded-full border-2 mb-6 bg-brand-white ${
-                      stage.active ? "border-brand-orange shadow-[0_0_10px_rgba(255,77,0,0.5)]" : "border-[#8C8C8C]/30"
+                      stage.active ? "border-brand-orange shadow-[0_0_10px_rgba(255,77,0,0.5)]" : "border-brand-gray/30"
                     }`} />
                     
                     {/* Stage Title */}
@@ -88,7 +88,7 @@ export const HowWeThinkSection = ({ content }: HowWeThinkSectionProps) => {
                     </h3>
                     
                     {/* Stage Description */}
-                    <p className="process-item-desc text-sm lg:text-base text-[#8C8C8C] leading-relaxed max-w-[240px]">
+                    <p className="process-item-desc text-sm lg:text-base text-brand-gray leading-relaxed max-w-[240px]">
                       {stage.description}
                     </p>
                     

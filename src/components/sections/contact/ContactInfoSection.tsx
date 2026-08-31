@@ -132,7 +132,7 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
               <h3 className="text-3xl lg:text-4xl font-black text-brand-black mb-4 tracking-tight">
                 {content.contactInfo.rightHeading}
               </h3>
-              <p className="text-lg lg:text-xl text-[#5C5C5C] font-medium">
+              <p className="text-lg lg:text-xl text-gray-600 font-medium">
                 {content.contactInfo.rightSubheading}
               </p>
             </div>
@@ -144,13 +144,13 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
                   href={detail.url}
                   target={detail.icon === "whatsapp" ? "_blank" : undefined}
                   rel={detail.icon === "whatsapp" ? "noopener noreferrer" : undefined}
-                  className="contact-detail-item group flex items-start gap-6 p-4 -ml-4 rounded-[4px] hover:bg-[#F8F7F4] transition-colors duration-300"
+                  className="contact-detail-item group flex items-start gap-6 p-4 -ml-4 rounded-[4px] hover:bg-brand-white transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 shrink-0 bg-white border border-[#E9E8E5] rounded-full flex items-center justify-center text-brand-black group-hover:border-brand-orange group-hover:text-brand-orange transition-colors duration-300">
+                  <div className="w-12 h-12 shrink-0 bg-white border border-gray-dark rounded-full flex items-center justify-center text-brand-black group-hover:border-brand-orange group-hover:text-brand-orange transition-colors duration-300">
                     {getIcon(detail.icon)}
                   </div>
                   <div className="flex flex-col justify-center py-1">
-                    <span className="text-sm md:text-base font-bold text-[#8C8C8C] mb-1 uppercase tracking-wider">
+                    <span className="text-sm md:text-base font-bold text-brand-gray mb-1 uppercase tracking-wider">
                       {detail.label}
                     </span>
                     <span className="text-md md:text-lg lg:text-2xl font-black text-brand-black" dir="ltr">
@@ -168,7 +168,7 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
               <h3 className="text-3xl lg:text-4xl font-black text-brand-black mb-4 tracking-tight">
                 {content.contactInfo.leftHeading}
               </h3>
-              <p className="text-lg lg:text-xl text-[#5C5C5C] font-medium">
+              <p className="text-lg lg:text-xl text-gray-600 font-medium">
                 {content.contactInfo.leftSubheading}
               </p>
             </div>
@@ -180,7 +180,7 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
                   href={social.url} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="social-item group flex flex-col items-center justify-center gap-4 bg-[#F8F7F4] p-6 lg:p-8 rounded-[4px] hover:bg-brand-orange hover:text-white transition-all duration-300 text-brand-black"
+                  className="social-item group flex flex-col items-center justify-center gap-4 bg-brand-white p-6 lg:p-8 rounded-[4px] hover:bg-brand-orange hover:text-white transition-all duration-300 text-brand-black"
                 >
                   <div className="w-8 h-8 opacity-80 group-hover:opacity-100 transition-opacity">
                     {getIcon(social.icon)}

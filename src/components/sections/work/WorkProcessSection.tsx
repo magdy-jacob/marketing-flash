@@ -133,13 +133,13 @@ export const WorkProcessSection = ({ content, showArrows = false }: WorkProcessS
   }, [content.transition, showArrows]);
 
   return (
-    <Section ref={sectionRef} className="bg-[#f0f0f0] py-24 lg:py-40 relative overflow-hidden" noContainer>
+    <Section ref={sectionRef} className="bg-soft-gray py-24 lg:py-40 relative overflow-hidden" noContainer>
       <Container className="max-w-7xl mx-auto flex flex-col relative z-10">
         
         {/* Headline */}
         <div ref={headlineRef} className="mb-24 lg:mb-32 flex flex-col max-w-4xl">
           <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-[1.1]">
-            <span className="process-headline-1 block text-[#0A0D14] mb-2">{content.headlineLine1}</span>
+            <span className="process-headline-1 block text-brand-black-section mb-2">{content.headlineLine1}</span>
             <span className="process-headline-2 block text-brand-orange">{content.headlineLine2}</span>
           </h2>
         </div>
@@ -155,7 +155,7 @@ export const WorkProcessSection = ({ content, showArrows = false }: WorkProcessS
             {showArrows && content.steps.slice(0, -1).map((_, i) => (
               <div 
                 key={i} 
-                className="process-arrow-desktop absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-brand-orange bg-[#f0f0f0] w-10 h-10 rounded-full border-2 border-brand-orange/20"
+                className="process-arrow-desktop absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-brand-orange bg-soft-gray w-10 h-10 rounded-full border-2 border-brand-orange/20"
                 style={{ 
                   left: `calc(${(i + 1) * (100 / content.steps.length)}% - 1.25rem)` 
                 }}
@@ -173,7 +173,7 @@ export const WorkProcessSection = ({ content, showArrows = false }: WorkProcessS
             {showArrows && content.steps.slice(0, -1).map((_, i) => (
               <div 
                 key={i} 
-                className="process-arrow-mobile absolute ltr:-left-[1.125rem] rtl:-right-[1.125rem] flex items-center justify-center text-brand-orange bg-[#f0f0f0] w-9 h-9 rounded-full border-2 border-brand-orange/20"
+                className="process-arrow-mobile absolute ltr:-left-[1.125rem] rtl:-right-[1.125rem] flex items-center justify-center text-brand-orange bg-soft-gray w-9 h-9 rounded-full border-2 border-brand-orange/20"
                 style={{ 
                   top: `calc(${(i + 1) * (100 / content.steps.length)}% - 1.125rem)` 
                 }}
@@ -198,13 +198,13 @@ export const WorkProcessSection = ({ content, showArrows = false }: WorkProcessS
                   <div className="bg-white border border-brand-black/5 rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:shadow-md transition-all duration-300 lg:hover:-translate-y-1 relative">
                     
                     {/* Mobile Node Dot */}
-                    <div className="lg:hidden absolute top-8 ltr:-left-[2.15rem] rtl:-right-[2.15rem] w-3 h-3 rounded-full bg-brand-orange border-4 border-[#F8F7F4] box-content" />
+                    <div className="lg:hidden absolute top-8 ltr:-left-[2.15rem] rtl:-right-[2.15rem] w-3 h-3 rounded-full bg-brand-orange border-4 border-brand-white box-content" />
 
                     <div className="flex flex-col mb-4">
                       <span className="text-5xl md:text-6xl font-black text-brand-orange-light/70 mb-4 select-none tracking-tighter" dir="ltr">
                         {step.number}
                       </span>
-                      <h3 className="text-2xl md:text-3xl font-bold text-[#0A0D14] mb-2">
+                      <h3 className="text-2xl md:text-3xl font-bold text-brand-black-section mb-2">
                         {step.title}
                       </h3>
                       <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-brand-gray/60">

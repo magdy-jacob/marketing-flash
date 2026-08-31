@@ -4,11 +4,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { WorkHeroSection } from "@/components/sections/work/WorkHeroSection";
-import { WorkProcessSection } from "@/components/sections/work/WorkProcessSection";
-import { WorkBrandSystemSection } from "@/components/sections/work/WorkBrandSystemSection";
-import { SelectedWorkSection } from "@/components/sections/work/SelectedWorkSection";
-import { AboutResultsSection } from "@/components/sections/about/AboutResultsSection";
-import { WorkStatementSection } from "@/components/sections/work/WorkStatementSection";
+import dynamic from "next/dynamic";
+
+const WorkProcessSection = dynamic(() => import("@/components/sections/work/WorkProcessSection").then(mod => mod.WorkProcessSection));
+const WorkBrandSystemSection = dynamic(() => import("@/components/sections/work/WorkBrandSystemSection").then(mod => mod.WorkBrandSystemSection));
+const SelectedWorkSection = dynamic(() => import("@/components/sections/work/SelectedWorkSection").then(mod => mod.SelectedWorkSection));
+const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
+const WorkStatementSection = dynamic(() => import("@/components/sections/work/WorkStatementSection").then(mod => mod.WorkStatementSection));
 
 export const generateMetadata = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
   const resolvedParams = await params;
@@ -33,7 +35,7 @@ export default async function WorkPage({
   const homeContent = getPageContent("home", lang) as HomeContent;
 
   return (
-    <main className="flex flex-col min-h-screen bg-[#F8F7F4]">
+    <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
       
       <WorkHeroSection content={workContent.hero} />

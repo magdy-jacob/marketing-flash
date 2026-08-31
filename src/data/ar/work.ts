@@ -152,7 +152,9 @@ export const workContent: WorkContent = {
           metrics: [
             { value: "45%", label: "معدل التفاعل" },
             { value: "4.2M", label: "مشاهدات" },
-            { value: "3X", label: "عائد الاستثمار", highlighted: true }
+            { value: "3X", label: "عائد الاستثمار", highlighted: true },
+            { value: "+85%", label: "زيادة في التفاعل" },
+
           ]
         },
         testimonials: [
@@ -265,7 +267,9 @@ export const workContent: WorkContent = {
           metrics: [
             { value: "45%", label: "معدل التفاعل" },
             { value: "4.2M", label: "مشاهدات" },
-            { value: "3X", label: "عائد الاستثمار", highlighted: true }
+            { value: "3X", label: "عائد الاستثمار", highlighted: true },
+            { value: "+85%", label: "زيادة في التفاعل" },
+
           ]
         },
         testimonials: [
@@ -378,7 +382,9 @@ export const workContent: WorkContent = {
           metrics: [
             { value: "45%", label: "معدل التفاعل" },
             { value: "4.2M", label: "مشاهدات" },
-            { value: "3X", label: "عائد الاستثمار", highlighted: true }
+            { value: "3X", label: "عائد الاستثمار", highlighted: true },
+            { value: "+85%", label: "زيادة في التفاعل" },
+
           ]
         },
         testimonials: [

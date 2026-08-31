@@ -53,7 +53,7 @@ export const AboutMemorySection = ({ content }: AboutMemorySectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} className="py-32 md:py-48 lg:py-64 bg-[#F8F7F4] overflow-hidden">
+    <Section ref={sectionRef} className="py-32 md:py-48 lg:py-64 bg-brand-white overflow-hidden">
       <Container className="max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
         
         <h2 className="text-4xl md:text-5xl lg:text-7xl font-black leading-[1.2] lg:leading-[1.1] tracking-tight text-brand-black flex flex-col items-center">

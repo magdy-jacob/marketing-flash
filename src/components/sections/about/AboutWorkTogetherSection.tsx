@@ -51,7 +51,7 @@ export const AboutWorkTogetherSection = ({ content }: AboutWorkTogetherSectionPr
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="py-24 md:py-32 lg:py-48 bg-[#F8F7F4] overflow-hidden">
+    <Section ref={sectionRef} noContainer className="py-24 md:py-32 lg:py-48 bg-brand-white overflow-hidden">
       <Container className="max-w-6xl mx-auto flex flex-col items-center text-center">
         
         <h2 className="work-together-heading text-3xl md:text-5xl lg:text-6xl font-black mb-16 lg:mb-24 tracking-tight text-brand-black">

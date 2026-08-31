@@ -73,7 +73,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} className="bg-[#0B0D10] py-24 lg:py-48 overflow-hidden" noContainer>
+    <Section ref={sectionRef} className="bg-brand-black-section py-24 lg:py-48 overflow-hidden" noContainer>
       <Container className="max-w-7xl mx-auto flex flex-col items-center">
         
         {/* Section Heading */}

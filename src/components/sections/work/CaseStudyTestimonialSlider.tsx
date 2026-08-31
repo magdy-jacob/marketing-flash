@@ -80,7 +80,7 @@ export const CaseStudyTestimonialSlider = ({ content, lang }: CaseStudyTestimoni
   const current = content[activeIndex];
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-40 bg-[#0B0D10] text-brand-white">
+    <Section ref={sectionRef} className="py-24 lg:py-40 bg-brand-black-section text-brand-white">
       <Container>
         <div 
           className="flex flex-col items-center text-center max-w-5xl mx-auto"

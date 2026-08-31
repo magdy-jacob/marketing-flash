@@ -68,7 +68,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
     <>
       <header
         ref={headerRef}
-        className="fixed top-0 left-0 right-0 z-50 bg-[#fff8e7] border-b border-[#f0f0f0] transition-colors duration-300"
+        className="fixed top-0 left-0 right-0 z-50 bg-brand-white border-b border-soft-gray  duration-300"
       >
         <Container className="flex items-center justify-between h-20 lg:h-24 relative">
           
@@ -94,7 +94,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
                   className={`nav-item group relative text-sm font-medium transition-colors duration-300 py-2 ${
                     isActive
                       ? "text-brand-orange"
-                      : "text-[#8C8C8C] hover:text-[#0B0D10]"
+                      : "text-brand-gray hover:text-brand-black-section"
                   }`}
                 >
                   {item.name}
@@ -115,7 +115,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
             {/* Lang Switcher (Desktop) */}
             <Link 
               href={pathname.replace(`/${currentLang}`, currentLang === "ar" ? "/en" : "/ar")}
-              className="nav-item hidden lg:flex items-center justify-center text-xs font-medium border border-[#f0f0f0] px-3 py-1.5 rounded-sm text-brand-black hover:bg-black/5 transition-colors bg-[#F8F7F4]"
+              className="nav-item hidden lg:flex items-center justify-center text-xs font-medium border border-soft-gray px-3 py-1.5 rounded-sm text-brand-black hover:bg-black/5 transition-colors bg-brand-white"
             >
               {currentLang === "ar" ? "EN" : "AR"}
             </Link>
@@ -123,7 +123,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
             {/* Primary CTA (Desktop) */}
             <Link
               href={`/${currentLang}/contact`}
-              className="nav-item hidden lg:inline-flex items-center justify-center bg-brand-orange text-[#F8F7F4] font-bold text-sm px-6 py-2.5 rounded-[3px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+              className="nav-item hidden lg:inline-flex items-center justify-center bg-brand-orange text-brand-white font-bold text-sm px-6 py-2.5 rounded-[3px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
             >
               {content.cta}
             </Link>
@@ -131,7 +131,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
             {/* Lang Switcher (Mobile) */}
             <Link 
               href={pathname.replace(`/${currentLang}`, currentLang === "ar" ? "/en" : "/ar")}
-              className="lg:hidden flex-shrink-0 flex items-center justify-center text-[10px] font-medium border border-[#f0f0f0] px-2 py-1 rounded-sm text-brand-black bg-[#F8F7F4]"
+              className="lg:hidden flex-shrink-0 flex items-center justify-center text-[10px] font-medium border border-soft-gray px-2 py-1 rounded-sm text-brand-black bg-brand-white"
             >
               {currentLang === "ar" ? "EN" : "AR"}
             </Link>
@@ -152,7 +152,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
       {/* Mobile Fullscreen Menu */}
       <div
         ref={menuRef}
-        className="fixed inset-0 z-40 bg-[#F8F7F4] flex flex-col items-center justify-center invisible opacity-0"
+        className="fixed inset-0 z-40 bg-brand-white flex flex-col items-center justify-center invisible opacity-0"
       >
         <nav className="flex flex-col items-center gap-8 w-full px-6">
           {content.links.map((item) => {
@@ -174,7 +174,7 @@ export function Navbar({ content, currentLang }: NavbarProps) {
           <Link
             href={`/${currentLang}/contact`}
             onClick={() => setIsOpen(false)}
-            className="mobile-nav-item mt-8 bg-brand-orange text-[#F8F7F4] font-bold text-lg px-12 py-4 rounded-[3px] w-full max-w-xs text-center"
+            className="mobile-nav-item mt-8 bg-brand-orange text-brand-white font-bold text-lg px-12 py-4 rounded-[3px] w-full max-w-xs text-center"
           >
             {content.cta}
           </Link>

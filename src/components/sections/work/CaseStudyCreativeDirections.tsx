@@ -47,7 +47,7 @@ export const CaseStudyCreativeDirections = ({ content, lang }: CaseStudyCreative
   if (!content || content.length === 0) return null;
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-32 bg-[#fff8e7]">
+    <Section ref={sectionRef} className="py-24 lg:py-32 bg-brand-white">
       <Container>
         <div className="flex flex-col gap-16 lg:gap-24">
           

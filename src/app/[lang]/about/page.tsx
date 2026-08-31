@@ -3,17 +3,19 @@ import { Footer } from "@/components/layout/Footer";
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, NavigationContent, FooterContent, AboutContent, HomeContent } from "@/data/types";
 import { AboutHeroSection } from "@/components/sections/about/AboutHeroSection";
-import { AboutStorySection } from "@/components/sections/about/AboutStorySection";
-import { AboutOurStorySection } from "@/components/sections/about/AboutOurStorySection";
-import { AboutJourneySection } from "@/components/sections/about/AboutJourneySection";
-import { AboutBeliefsDarkSection } from "@/components/sections/about/AboutBeliefsDarkSection";
-import { AboutWorkTogetherSection } from "@/components/sections/about/AboutWorkTogetherSection";
-import { AboutResultsSection } from "@/components/sections/about/AboutResultsSection";
-import { AboutPhilosophySection } from "@/components/sections/about/AboutPhilosophySection";
-import { AboutCapabilitiesSection } from "@/components/sections/about/AboutCapabilitiesSection";
-import { TeamSection } from "@/components/sections/home/TeamSection";
-import { AboutMemorySection } from "@/components/sections/about/AboutMemorySection";
-import { CtaSection } from "@/components/sections/home/CtaSection";
+import dynamic from "next/dynamic";
+
+const AboutStorySection = dynamic(() => import("@/components/sections/about/AboutStorySection").then(mod => mod.AboutStorySection));
+const AboutOurStorySection = dynamic(() => import("@/components/sections/about/AboutOurStorySection").then(mod => mod.AboutOurStorySection));
+const AboutJourneySection = dynamic(() => import("@/components/sections/about/AboutJourneySection").then(mod => mod.AboutJourneySection));
+const AboutBeliefsDarkSection = dynamic(() => import("@/components/sections/about/AboutBeliefsDarkSection").then(mod => mod.AboutBeliefsDarkSection));
+const AboutWorkTogetherSection = dynamic(() => import("@/components/sections/about/AboutWorkTogetherSection").then(mod => mod.AboutWorkTogetherSection));
+const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
+const AboutPhilosophySection = dynamic(() => import("@/components/sections/about/AboutPhilosophySection").then(mod => mod.AboutPhilosophySection));
+const AboutCapabilitiesSection = dynamic(() => import("@/components/sections/about/AboutCapabilitiesSection").then(mod => mod.AboutCapabilitiesSection));
+const TeamSection = dynamic(() => import("@/components/sections/home/TeamSection").then(mod => mod.TeamSection));
+const AboutMemorySection = dynamic(() => import("@/components/sections/about/AboutMemorySection").then(mod => mod.AboutMemorySection));
+const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 
 export default async function AboutPage({
   params,

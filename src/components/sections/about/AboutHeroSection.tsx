@@ -115,10 +115,10 @@ export const AboutHeroSection = ({ content }: AboutHeroSectionProps) => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 lg:gap-6">
-              <Link href={content.ctaPrimaryLink} className="hero-cta bg-brand-orange text-[#F8F7F4] font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1">
+              <Link href={content.ctaPrimaryLink} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1">
                 {content.ctaPrimary}
               </Link>
-              <Link href={content.ctaSecondaryLink}  className="hero-cta text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5 border border-[#f0f0f0] rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-[#F8F7F4]">
+              <Link href={content.ctaSecondaryLink}  className="hero-cta text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5 border border-soft-gray rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
                 {content.ctaSecondary}
               </Link>
             </div>

@@ -168,7 +168,7 @@ export const homeContent: HomeContent = {
     ],
   },
   finalStatement: {
-    line1: "مش هدفنا نخلي الناس",
+    line1: "مش هدفنا نخلى الناس",
     line2: "تشوف البراند.",
     line3: "هدفنا نخليهم",
     line4: "يفتكروا.",

@@ -135,14 +135,14 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
     return <span className="text-red-500 text-sm mt-1 block">{errors[field]}</span>;
   };
 
-  const inputClass = "w-full bg-white border border-[#E5E5E5] text-brand-black px-4 py-3 rounded-[4px] focus:outline-none focus:border-brand-orange transition-colors duration-200 placeholder-[#B0B0B0] font-medium";
+  const inputClass = "w-full bg-white border border-gray-200 text-brand-black px-4 py-3 rounded-[4px] focus:outline-none focus:border-brand-orange transition-colors duration-200 placeholder-gray-400 font-medium";
 
   return (
-    <Section className="py-20 lg:py-32 bg-[#f0f0f0] w-full" noContainer>
+    <Section className="py-20 lg:py-32 bg-soft-gray w-full" noContainer>
       <Container>
         <div ref={formRef} className="max-w-6xl mx-auto">
           {isSubmitted ? (
-            <div className="bg-white rounded-2xl p-10 lg:p-20 text-center max-w-3xl mx-auto shadow-sm border border-[#E9E8E5] step-content">
+            <div className="bg-white rounded-2xl p-10 lg:p-20 text-center max-w-3xl mx-auto shadow-sm border border-gray-dark step-content">
               <h3 className="text-4xl lg:text-5xl font-black text-brand-orange mb-6">{content.success.title}</h3>
               <p className="text-lg lg:text-xl text-brand-gray mb-12">{content.success.message}</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -156,7 +156,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                 </a>
                 <Link
                   href={`/${lang}`}
-                  className="border border-[#E9E8E5] text-brand-black font-bold py-4 px-8 rounded-[4px] w-full sm:w-auto hover:bg-[#f0f0f0] transition-colors"
+                  className="border border-gray-dark text-brand-black font-bold py-4 px-8 rounded-[4px] w-full sm:w-auto hover:bg-soft-gray transition-colors"
                 >
                   {content.success.ctaSecondary}
                 </Link>
@@ -174,7 +174,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                         ? "bg-brand-orange text-white" 
                         : currentStep > idx 
                           ? "bg-brand-black text-white"
-                          : "bg-[#E9E8E5] text-[#A0A0A0]"
+                          : "bg-gray-dark text-gray-500"
                     }`}>
                       {currentStep > idx ? "✓" : `0${idx + 1}`}
                     </div>
@@ -183,7 +183,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                         ? "text-brand-orange text-lg" 
                         : currentStep > idx 
                           ? "text-brand-black"
-                          : "text-[#A0A0A0]"
+                          : "text-gray-500"
                     }`}>
                       {title}
                     </span>
@@ -201,7 +201,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                     {content.stepsTitles[currentStep]}
                   </span>
                 </div>
-                <div className="w-full h-1 bg-[#E9E8E5] rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-gray-dark rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-brand-orange transition-all duration-500 ease-out"
                     style={{ width: `${((currentStep + 1) / 6) * 100}%` }}
@@ -210,7 +210,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
               </div>
 
               {/* Main Form Area */}
-              <div className="w-full lg:w-3/4 bg-white rounded-2xl p-6 sm:p-10 lg:p-16 shadow-sm border border-[#E9E8E5] min-h-[500px] flex flex-col justify-between overflow-hidden">
+              <div className="w-full lg:w-3/4 bg-white rounded-2xl p-6 sm:p-10 lg:p-16 shadow-sm border border-gray-dark min-h-[500px] flex flex-col justify-between overflow-hidden">
                 
                 <div className="step-content">
                   {/* Step 1 */}
@@ -254,7 +254,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                             className={`px-5 py-3 rounded-full border font-medium text-sm transition-all duration-200 ${
                               formData.goals.includes(goal)
                                 ? "bg-brand-orange text-white border-brand-orange"
-                                : "bg-white text-brand-black border-[#E9E8E5] hover:border-brand-orange"
+                                : "bg-white text-brand-black border-gray-dark hover:border-brand-orange"
                             }`}
                           >
                             {goal}
@@ -289,7 +289,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                             className={`px-5 py-3 rounded-[4px] border font-bold text-sm transition-all duration-200 ${
                               formData.primaryServices.includes(service)
                                 ? "bg-brand-orange text-white border-brand-orange"
-                                : "bg-white text-brand-black border-[#E9E8E5] hover:border-brand-orange hover:text-brand-orange"
+                                : "bg-white text-brand-black border-gray-dark hover:border-brand-orange hover:text-brand-orange"
                             }`}
                           >
                             {service}
@@ -302,7 +302,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                             className={`px-5 py-3 rounded-[4px] border font-bold text-sm transition-all duration-200 ${
                               formData.supportingServices.includes(service)
                                 ? "bg-brand-orange text-white border-brand-orange"
-                                : "bg-white text-brand-black border-[#E9E8E5] hover:border-brand-orange hover:text-brand-orange"
+                                : "bg-white text-brand-black border-gray-dark hover:border-brand-orange hover:text-brand-orange"
                             }`}
                           >
                             {service}
@@ -363,12 +363,12 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                               }}
                               className={`p-4 text-start border rounded-[4px] font-semibold transition-all duration-200 ${
                                 formData.timeline === opt
-                                  ? "border-brand-orange bg-[#FFF8F3] text-brand-orange"
-                                  : "border-[#E9E8E5] bg-white text-brand-black hover:border-brand-black"
+                                  ? "border-brand-orange bg-brand-white-warm text-brand-orange"
+                                  : "border-gray-dark bg-white text-brand-black hover:border-brand-black"
                               }`}
                             >
                               <div className="flex items-center gap-3">
-                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${formData.timeline === opt ? "border-brand-orange" : "border-[#C0C0C0]"}`}>
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${formData.timeline === opt ? "border-brand-orange" : "border-gray-300"}`}>
                                   {formData.timeline === opt && <div className="w-2 h-2 bg-brand-orange rounded-full" />}
                                 </div>
                                 {opt}
@@ -388,13 +388,13 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                               onClick={() => setFormData((prev) => ({ ...prev, budget: opt }))}
                               className={`p-4 text-start border rounded-[4px] font-semibold transition-all duration-200 ${
                                 formData.budget === opt
-                                  ? "border-brand-orange bg-[#FFF8F3] text-brand-orange"
-                                  : "border-[#E9E8E5] bg-white text-brand-black hover:border-brand-black"
+                                  ? "border-brand-orange bg-brand-white-warm text-brand-orange"
+                                  : "border-gray-dark bg-white text-brand-black hover:border-brand-black"
                               }`}
                               dir="ltr"
                             >
                               <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse text-end' : ''}`}>
-                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${formData.budget === opt ? "border-brand-orange" : "border-[#C0C0C0]"}`}>
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${formData.budget === opt ? "border-brand-orange" : "border-gray-300"}`}>
                                   {formData.budget === opt && <div className="w-2 h-2 bg-brand-orange rounded-full" />}
                                 </div>
                                 {opt}
@@ -424,7 +424,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                               className={`px-6 py-4 rounded-[4px] border font-semibold transition-all duration-200 ${
                                 formData.contactMethod === opt
                                   ? "bg-brand-orange text-white border-brand-orange"
-                                  : "bg-[#F8F7F4] text-brand-black border-transparent hover:border-brand-orange"
+                                  : "bg-brand-white text-brand-black border-transparent hover:border-brand-orange"
                               }`}
                             >
                               {opt}
@@ -449,11 +449,11 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                 </div>
 
                 {/* Navigation Actions */}
-                <div className="mt-12 pt-6 border-t border-[#E9E8E5] flex items-center justify-between">
+                <div className="mt-12 pt-6 border-t border-gray-dark flex items-center justify-between">
                   {currentStep > 0 ? (
                     <button
                       onClick={handleBack}
-                      className="font-bold text-[#8C8C8C] hover:text-brand-black transition-colors px-4 py-2"
+                      className="font-bold text-brand-gray hover:text-brand-black transition-colors px-4 py-2"
                     >
                       {content.navigation.back}
                     </button>

@@ -77,9 +77,9 @@ export const WorkSection = ({ content }: WorkSectionProps) => {
   }, []);
 
   return (
-    <Section className="py-32 lg:py-48 bg-[#0B0D10] overflow-hidden">
+    <Section className="py-32 lg:py-48 bg-brand-black-section overflow-hidden">
       <Container>
-        <div ref={sectionRef} className="relative w-full max-w-7xl mx-auto flex flex-col text-[#F8F7F4]">
+        <div ref={sectionRef} className="relative w-full max-w-7xl mx-auto flex flex-col text-brand-white">
           
           {/* ================= PROJECT 01 ================= */}
           <div className="work-project-1 flex flex-col mb-40 lg:mb-64">
@@ -105,7 +105,7 @@ export const WorkSection = ({ content }: WorkSectionProps) => {
               </div>
 
               {/* Info Block */}
-              <div className="work-p1-info relative z-10 -mt-12 lg:-mt-24 mr-4 lg:mr-16 bg-[#0B0D10] p-6 lg:p-10 max-w-md self-end lg:self-start rounded-tl-xl border-t border-l border-[#8C8C8C]/20">
+              <div className="work-p1-info relative z-10 -mt-12 lg:-mt-24 mr-4 lg:mr-16 bg-brand-black-section p-6 lg:p-10 max-w-md self-end lg:self-start rounded-tl-xl border-t border-l border-brand-gray/20">
                 <div className="text-brand-orange text-xs lg:text-sm font-medium tracking-widest uppercase mb-3">
                   {content.projects[0]?.category}
                 </div>
@@ -171,14 +171,14 @@ export const WorkSection = ({ content }: WorkSectionProps) => {
               </h3>
               
               {/* Metrics */}
-              <div className="flex gap-12 border-t border-[#8C8C8C]/20 pt-8 mt-12 w-full max-w-sm">
+              <div className="flex gap-12 border-t border-brand-gray/20 pt-8 mt-12 w-full max-w-sm">
                 <div className="work-p3-metrics flex flex-col">
                   <span className="text-3xl lg:text-4xl font-black text-brand-orange mb-1">+200%</span>
-                  <span className="text-xs text-[#8C8C8C] uppercase tracking-wider">Growth</span>
+                  <span className="text-xs text-brand-gray uppercase tracking-wider">Growth</span>
                 </div>
                 <div className="work-p3-metrics flex flex-col">
                   <span className="text-3xl lg:text-4xl font-black text-brand-orange mb-1">45%</span>
-                  <span className="text-xs text-[#8C8C8C] uppercase tracking-wider">Increase</span>
+                  <span className="text-xs text-brand-gray uppercase tracking-wider">Increase</span>
                 </div>
               </div>
 

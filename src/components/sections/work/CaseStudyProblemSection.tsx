@@ -61,12 +61,12 @@ export const CaseStudyProblemSection = ({ project, lang }: CaseStudyProblemSecti
   }, [project.problem.image]);
 
   return (
-    <Section ref={sectionRef} className="py-16 lg:py-24 bg-[#fff8e7]">
+    <Section ref={sectionRef} className="py-16 lg:py-24 bg-brand-white">
       <Container>
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch">
           
           {/* Problem Panel (DOM First -> Top on mobile, Right in RTL, Left in LTR) */}
-          <div className="problem-panel flex-1 bg-[#F8F7F4] rounded-3xl p-8 lg:p-14 border border-brand-black/5 shadow-sm">
+          <div className="problem-panel flex-1 bg-brand-white rounded-3xl p-8 lg:p-14 border border-brand-black/5 shadow-sm">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-brand-black mb-6">
               {project.problem.title}
             </h2>

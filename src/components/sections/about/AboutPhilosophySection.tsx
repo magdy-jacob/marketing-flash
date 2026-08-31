@@ -92,7 +92,7 @@ export const AboutPhilosophySection = ({ content }: AboutPhilosophySectionProps)
     <Section ref={sectionRef} className="relative flex flex-col" noContainer>
       
       {/* PART 01: BELIEFS (Dark Section) */}
-      <div ref={beliefsRef} className="bg-[#0A0D14] text-brand-white py-32 lg:py-48 w-full">
+      <div ref={beliefsRef} className="bg-brand-black-section text-brand-white py-32 lg:py-48 w-full">
         <Container className="max-w-6xl mx-auto">
           
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-black mb-32 lg:mb-48 text-center tracking-tight">
@@ -135,7 +135,7 @@ export const AboutPhilosophySection = ({ content }: AboutPhilosophySectionProps)
       </div>
 
       {/* PART 02: TRANSITION & PROCESS (Light Section) */}
-      <div className="bg-[#F6F5F2] py-32 lg:py-48 w-full relative overflow-hidden">
+      <div className=" py-32 lg:py-48 w-full relative overflow-hidden">
         
         {/* Visual connection line from dark to light */}
         <div className="absolute top-0 left-1/2 w-[1px] h-32 bg-gradient-to-b from-brand-orange to-transparent -translate-x-1/2" />

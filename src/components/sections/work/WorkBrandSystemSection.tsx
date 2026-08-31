@@ -74,7 +74,7 @@ export const WorkBrandSystemSection = ({ content }: WorkBrandSystemSectionProps)
       <Container className="max-w-6xl mx-auto flex flex-col items-center">
         
         {/* Headline */}
-        <h2 className="system-heading text-4xl md:text-5xl lg:text-6xl font-black text-[#0A0D14] mb-20 lg:mb-32 text-center max-w-3xl leading-tight">
+        <h2 className="system-heading text-4xl md:text-5xl lg:text-6xl font-black text-brand-black-section mb-20 lg:mb-32 text-center max-w-3xl leading-tight">
           {content.heading}
         </h2>
 
@@ -140,9 +140,9 @@ export const WorkBrandSystemSection = ({ content }: WorkBrandSystemSectionProps)
               Let's map them all in order 0, 1, 2, 3 */}
           {content.nodes.map((node, idx) => (
             <div key={idx} className="system-outer-node z-10 w-full max-w-[280px]">
-              <div className="bg-[#F8F7F4] border-2 border-white rounded-[2rem] p-6 flex flex-col items-center text-center shadow-sm">
+              <div className="bg-brand-white border-2 border-white rounded-[2rem] p-6 flex flex-col items-center text-center shadow-sm">
                 <span className="text-3xl font-black text-brand-gray/40 mb-2 select-none tracking-tighter" dir="ltr">{node.number}</span>
-                <h4 className="text-xl font-bold text-[#0A0D14] mb-2">{node.title}</h4>
+                <h4 className="text-xl font-bold text-brand-black-section mb-2">{node.title}</h4>
                 {node.description && (
                   <p className="text-sm font-medium text-brand-gray/80">{node.description}</p>
                 )}
@@ -164,7 +164,7 @@ const DesktopNodeCard = ({ node }: { node: WorkContent["brandSystem"]["nodes"][0
     <span className="text-4xl font-black text-brand-gray/40 mb-2 select-none tracking-tighter transition-colors duration-300 group-hover:text-brand-orange/20" dir="ltr">
       {node.number}
     </span>
-    <h4 className="text-2xl font-bold text-[#0A0D14] mb-2 transition-colors duration-300 group-hover:text-brand-orange">
+    <h4 className="text-2xl font-bold text-brand-black-section mb-2 transition-colors duration-300 group-hover:text-brand-orange">
       {node.title}
     </h4>
     {node.description && (

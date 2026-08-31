@@ -54,19 +54,19 @@ export const CtaSection = ({ content }: CtaSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="relative bg-[#F8F7F4] overflow-hidden w-full">
+    <Section ref={sectionRef} noContainer className="relative bg-brand-white overflow-hidden w-full">
       {/* Background layer animated via GSAP clip-path */}
       <div className="cta-bg absolute inset-0 bg-brand-orange z-0 origin-bottom" />
       
       <Container className="relative z-10">
         <div className="w-full flex flex-col items-center justify-center text-center py-32 lg:py-48">
           
-          <h2 className="cta-headline flex flex-col text-[3rem] sm:text-[5rem] lg:text-[7rem] font-black text-[#F8F7F4] leading-[1.1] tracking-tight mb-12 lg:mb-16">
+          <h2 className="cta-headline flex flex-col text-[3rem] sm:text-[5rem] lg:text-[7rem] font-black text-brand-white leading-[1.1] tracking-tight mb-12 lg:mb-16">
             <span>{content.headlineLine1}</span>
             <span>{content.headlineLine2}</span>
           </h2>
 
-          <button className="cta-btn group flex items-center justify-center gap-4 bg-[#0B0D10] text-[#F8F7F4] px-10 py-4 lg:py-5 rounded-sm hover:bg-[#1a1f26] transition-colors duration-300">
+          <button className="cta-btn group flex items-center justify-center gap-4 bg-brand-black-section text-brand-white px-10 py-4 lg:py-5 rounded-sm hover:bg-brand-black-blue transition-colors duration-300">
             <span className="text-base lg:text-lg font-bold tracking-wide">
               {content.buttonText}
             </span>

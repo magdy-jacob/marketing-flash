@@ -53,7 +53,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
   }, []);
 
   return (
-    <Section className="py-32 lg:py-64 bg-[#F8F7F4] overflow-hidden">
+    <Section className="py-32 lg:py-64 overflow-hidden">
       <Container>
         <div ref={sectionRef} className="relative w-full max-w-7xl mx-auto flex flex-col">
           
@@ -62,7 +62,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             <h2 className="team-heading text-[3rem] sm:text-[4rem] lg:text-[5rem] font-extrabold text-brand-black leading-[1.1] tracking-tight max-w-2xl text-start">
               {content.headlineMain}
             </h2>
-            <p className="team-subtitle text-sm lg:text-base text-[#8C8C8C] mt-6 max-w-xs text-start">
+            <p className="team-subtitle text-sm lg:text-base text-brand-gray mt-6 max-w-xs text-start">
               {content.headlineSub}
             </p>
           </div>
@@ -73,7 +73,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 01: Sara (Top Left) */}
             <div className={`team-member flex flex-col group col-span-12 md:col-span-6 lg:col-start-8 lg:col-span-5 lg:-mt-12`}>
               <div className="relative w-full aspect-[3/4] overflow-hidden mb-6 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[0].image} alt={content.members[0].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col">
@@ -85,7 +85,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 02: Mohamed (Top Right) */}
             <div className={`team-member flex flex-col group col-span-12 md:col-span-6 lg:col-start-1 lg:col-span-4 lg:mt-32`}>
               <div className="relative w-full aspect-[3/4] overflow-hidden mb-6 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[1].image} alt={content.members[1].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col">
@@ -97,7 +97,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 05: Ahmed (Middle Right) */}
             <div className={`team-member flex flex-col group col-span-6 md:col-span-4 lg:col-start-2 lg:col-span-3 lg:mt-48`}>
               <div className="relative w-full aspect-[3/4] overflow-hidden mb-5 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[2].image} alt={content.members[2].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col">
@@ -109,7 +109,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 04: Nour (Middle Center) */}
             <div className={`team-member flex flex-col group col-span-6 md:col-span-4 lg:col-start-6 lg:col-span-3 lg:mt-24`}>
               <div className="relative w-full aspect-[4/5] overflow-hidden mb-5 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[3].image} alt={content.members[3].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col">
@@ -121,7 +121,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 03: Karim (Middle Left) */}
             <div className={`team-member flex flex-col group col-span-6 md:col-span-4 lg:col-start-10 lg:col-span-2 lg:mt-64`}>
               <div className="relative w-full aspect-[3/4] overflow-hidden mb-5 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[4].image} alt={content.members[4].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col">
@@ -133,7 +133,7 @@ export const TeamSection = ({ content }: TeamSectionProps) => {
             {/* 06: Mariam (Bottom Center) */}
             <div className={`team-member flex flex-col group col-span-12 md:col-span-6 md:col-start-4 lg:col-start-5 lg:col-span-4 lg:mt-40 flex flex-col items-center text-center`}>
               <div className="relative w-full lg:w-[70%] mx-auto aspect-[3/4] overflow-hidden mb-6 rounded-[2px]">
-                <div className="team-img-mask absolute inset-0 bg-[#F8F7F4] z-10" />
+                <div className="team-img-mask absolute inset-0 bg-brand-white z-10" />
                 <Image src={content.members[5].image} alt={content.members[5].name} fill className="object-cover grayscale group-hover:scale-105 transition-transform duration-[2s] ease-out origin-center" />
               </div>
               <div className="team-label flex flex-col items-center">

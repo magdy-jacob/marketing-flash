@@ -21,6 +21,9 @@ export function useGsap(
   useEffect(() => {
     if (!callback) return;
     
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     // Slight delay to ensure DOM is ready and styles are applied
     const ctx = gsap.context(() => {
       callback(gsap, ScrollTrigger);

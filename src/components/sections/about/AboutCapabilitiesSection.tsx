@@ -101,7 +101,7 @@ export const AboutCapabilitiesSection = ({ content }: AboutCapabilitiesSectionPr
   }, []);
 
   return (
-    <Section ref={sectionRef} className="relative py-32 lg:py-48 bg-[#F6F5F2] overflow-hidden">
+    <Section ref={sectionRef} className="relative py-32 lg:py-48 overflow-hidden">
       
       {/* Background oversized watermark for texture */}
       <div className="absolute top-[20%] md:top-[12.5%] lg:top-[19%] left-1/2 -translate-x-1/2 text-[20vw] font-black text-brand-black/5 leading-none select-none pointer-events-none z-0 tracking-tighter whitespace-nowrap" dir="ltr">

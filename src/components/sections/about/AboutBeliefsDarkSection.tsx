@@ -51,7 +51,7 @@ export const AboutBeliefsDarkSection = ({ content }: AboutBeliefsDarkSectionProp
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="py-24 md:py-32 lg:py-48 bg-[#0A0D14] text-brand-white w-full overflow-hidden">
+    <Section ref={sectionRef} noContainer className="py-24 md:py-32 lg:py-48 bg-brand-black-section text-brand-white w-full overflow-hidden">
       <Container className="max-w-5xl mx-auto flex flex-col items-center text-center">
         
         <h2 className="beliefs-dark-heading text-4xl md:text-5xl lg:text-7xl font-black mb-16 lg:mb-24 tracking-tight text-brand-white">

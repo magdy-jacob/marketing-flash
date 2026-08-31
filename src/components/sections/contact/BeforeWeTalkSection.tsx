@@ -59,7 +59,7 @@ export const BeforeWeTalkSection = ({ content }: BeforeWeTalkSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-40 w-full bg-[#f0f0f0]" noContainer>
+    <Section ref={sectionRef} className="py-24 lg:py-40 w-full bg-soft-gray" noContainer>
       <Container>
         <div className="max-w-4xl mx-auto  flex flex-col  gap-16 lg:gap-24">
           
@@ -70,7 +70,7 @@ export const BeforeWeTalkSection = ({ content }: BeforeWeTalkSectionProps) => {
               <span className="text-brand-orange">{content.titleLine2}</span>
             </h2>
             
-            <div className="flex flex-col gap-4 text-center text-[.8rem] md:text-[1rem] lg:text-xl text-[#5C5C5C] font-medium max-w-2xl">
+            <div className="flex flex-col gap-4 text-center text-[.8rem] md:text-[1rem] lg:text-xl text-gray-600 font-medium max-w-2xl">
               <p className="bwt-desc">{content.descriptionLine1}</p>
             </div>
           </div>

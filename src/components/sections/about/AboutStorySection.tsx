@@ -80,7 +80,7 @@ export const AboutStorySection = ({ content }: AboutStorySectionProps) => {
   return (
     <Section 
       ref={sectionRef} 
-      className="relative min-h-screen bg-[#f0f0f0] py-32 lg:py-48 flex flex-col justify-center"
+      className="relative min-h-screen bg-soft-gray py-32 lg:py-48 flex flex-col justify-center"
       noContainer
     >
       <Container className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
@@ -109,7 +109,7 @@ export const AboutStorySection = ({ content }: AboutStorySectionProps) => {
 
         {/* Transition Element */}
         <div ref={transitionRef} className="relative flex flex-col items-center justify-center w-full mt-10">
-          <span className="story-transition-text text-3xl md:text-4xl lg:text-5xl font-black text-brand-orange mb-8 relative z-10 bg-[#f0f0f0] px-6">
+          <span className="story-transition-text text-3xl md:text-4xl lg:text-5xl font-black text-brand-orange mb-8 relative z-10 bg-soft-gray px-6">
             {content.transitionPhrase}
           </span>
           

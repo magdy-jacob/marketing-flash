@@ -49,7 +49,7 @@ export const StatementSection = ({ content }: StatementSectionProps) => {
   }, []);
 
   return (
-    <Section className="py-48 lg:py-80 bg-[#0B0D10] flex items-center justify-center overflow-hidden min-h-[30vh] lg:min-h-[50vh]">
+    <Section className="py-48 lg:py-80 bg-brand-black-section flex items-center justify-center overflow-hidden min-h-[30vh] lg:min-h-[50vh]">
       <Container>
         <div ref={sectionRef} className="flex flex-col items-center justify-center text-center max-w-6xl mx-auto w-full">
           

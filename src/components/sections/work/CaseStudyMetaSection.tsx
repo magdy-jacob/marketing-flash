@@ -60,18 +60,13 @@ export const CaseStudyMetaSection = ({ content, lang }: CaseStudyMetaSectionProp
   if (!content || content.screenshots.length === 0) return null;
 
   return (
-    <Section ref={sectionRef} className="py-24 lg:py-40 bg-[#f0f0f0]">
+    <Section ref={sectionRef} className="py-24 lg:py-40 bg-soft-gray">
       <Container>
         <div className="flex flex-col gap-16 lg:gap-24">
           
           <div className="flex flex-col lg:flex-row gap-12 justify-between items-start">
             <div className="max-w-3xl">
-              <div className="meta-chapter flex items-center gap-4 mb-6">
-                <div className="h-[2px] w-8 bg-brand-orange"></div>
-                <span className="text-sm md:text-base font-bold tracking-widest text-brand-orange uppercase">
-                  07 / Meta Performance
-                </span>
-              </div>
+              
               <h2 className="meta-heading text-4xl md:text-5xl lg:text-7xl font-black text-brand-black leading-tight mb-8">
                 {lang === 'ar' ? 'والشغل ده...' : 'And this work...'}
                 <br />

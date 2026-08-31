@@ -39,7 +39,7 @@ export function Footer({ content, lang }: FooterProps) {
   }, []);
 
   return (
-    <footer ref={footerRef} className="bg-[#fff8e7] pt-24 pb-8 lg:pt-32 lg:pb-12 mt-auto overflow-hidden">
+    <footer ref={footerRef} className=" pt-24 pb-8 lg:pt-32 lg:pb-12 mt-auto overflow-hidden">
       <Container>
         <div className="flex flex-col items-center justify-center text-center w-full max-w-2xl mx-auto">
           
@@ -49,14 +49,14 @@ export function Footer({ content, lang }: FooterProps) {
           </Link>
 
           {/* Description */}
-          <p className="footer-desc text-sm lg:text-base text-[#8C8C8C] mb-12">
+          <p className="footer-desc text-sm lg:text-base text-brand-gray mb-12">
             {content.description}
           </p>
 
           {/* Navigation */}
           <nav className="footer-nav flex flex-wrap justify-center gap-8 lg:gap-12 mb-32 lg:mb-40">
             {content.links.map((link, i) => (
-              <Link key={i} href={`/${lang}${link.href}`} className="group relative text-sm lg:text-base font-medium text-[#8C8C8C] hover:text-[#0B0D10] transition-colors duration-300 pb-1">
+              <Link key={i} href={`/${lang}${link.href}`} className="group relative text-sm lg:text-base font-medium text-brand-gray hover:text-brand-black-section transition-colors duration-300 pb-1">
                 {link.name}
                 <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-brand-orange scale-x-0 origin-right group-hover:scale-x-100 transition-transform duration-300 ease-out" />
               </Link>
@@ -64,7 +64,7 @@ export function Footer({ content, lang }: FooterProps) {
           </nav>
 
           {/* Copyright & Legal */}
-          <div className="footer-copy flex flex-col sm:flex-row items-center justify-center gap-4 text-[11px] lg:text-xs text-[#8C8C8C]">
+          <div className="footer-copy flex flex-col sm:flex-row items-center justify-center gap-4 text-[11px] lg:text-xs text-brand-gray">
             <span>
               {content.copyright}
             </span>

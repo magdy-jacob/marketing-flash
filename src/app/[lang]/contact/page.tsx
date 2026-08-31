@@ -3,12 +3,14 @@ import { Footer } from "@/components/layout/Footer";
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, NavigationContent, FooterContent, ContactContent, HomeContent } from "@/data/types";
 import { ContactHeroSection } from "@/components/sections/contact/ContactHeroSection";
-import { BeforeWeTalkSection } from "@/components/sections/contact/BeforeWeTalkSection";
-import { ProjectInquirySection } from "@/components/sections/contact/ProjectInquirySection";
-import { ContactInfoSection } from "@/components/sections/contact/ContactInfoSection";
-import { FaqSection } from "@/components/sections/contact/FaqSection";
-import { ClosingMessageSection } from "@/components/sections/contact/ClosingMessageSection";
-import { CtaSection } from "@/components/sections/home/CtaSection";
+import dynamic from "next/dynamic";
+
+const BeforeWeTalkSection = dynamic(() => import("@/components/sections/contact/BeforeWeTalkSection").then(mod => mod.BeforeWeTalkSection));
+const ProjectInquirySection = dynamic(() => import("@/components/sections/contact/ProjectInquirySection").then(mod => mod.ProjectInquirySection));
+const ContactInfoSection = dynamic(() => import("@/components/sections/contact/ContactInfoSection").then(mod => mod.ContactInfoSection));
+const FaqSection = dynamic(() => import("@/components/sections/contact/FaqSection").then(mod => mod.FaqSection));
+const ClosingMessageSection = dynamic(() => import("@/components/sections/contact/ClosingMessageSection").then(mod => mod.ClosingMessageSection));
+const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 
 export default async function ContactPage({
   params,
@@ -23,7 +25,7 @@ export default async function ContactPage({
   const homeContent = getPageContent("home", lang) as HomeContent;
 
   return (
-    <main className="flex flex-col min-h-screen bg-[#F8F7F4]">
+    <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
       
       {/* Contact specific sections */}

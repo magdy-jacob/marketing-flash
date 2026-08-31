@@ -49,7 +49,7 @@ export function WorkStatementSection({ content }: WorkStatementSectionProps) {
   return (
     <section 
       ref={sectionRef} 
-      className="w-full bg-[#0a0a0a] text-brand-white py-32 lg:py-48"
+      className="w-full bg-brand-black-pure text-brand-white py-32 lg:py-48"
     >
       <div 
         ref={containerRef}
@@ -61,7 +61,7 @@ export function WorkStatementSection({ content }: WorkStatementSectionProps) {
         >
           {content.heading}{" "}
           <span className="text-brand-orange">
-            {content.highlight}
+            {content.highlight} 
           </span>
         </h2>
         

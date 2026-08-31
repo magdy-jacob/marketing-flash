@@ -51,7 +51,7 @@ export const AboutResultsSection = ({ content }: AboutResultsSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="py-24 bg-[#f0f0f0] md:py-32 lg:py-48  overflow-hidden">
+    <Section ref={sectionRef} noContainer className="py-24 bg-soft-gray md:py-32 lg:py-48  overflow-hidden">
       <Container className="max-w-7xl mx-auto flex flex-col items-center text-center">
         
         <h2 className="results-heading text-3xl md:text-4xl lg:text-6xl font-black mb-16 lg:mb-32 tracking-tight text-brand-black">

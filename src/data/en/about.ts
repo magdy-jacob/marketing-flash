@@ -119,6 +119,7 @@ export const aboutContent: AboutContent = {
         value: "50+",
         label: "Delivered Projects",
       },
+      { value: "4.2M", label: "Views" },
     ],
   },
   memory: {
