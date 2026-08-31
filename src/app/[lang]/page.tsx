@@ -14,6 +14,27 @@ const FinalStatementSection = dynamic(() => import("@/components/sections/home/F
 const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, HomeContent, NavigationContent, FooterContent } from "@/data/types";
+import { getMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const resolvedParams = await params;
+  const lang = (resolvedParams?.lang || "ar") as Locale;
+  
+  const title = lang === "ar" 
+    ? "Marketing Flash | وكالة تسويق إبداعية" 
+    : "Marketing Flash | Creative Marketing Agency";
+    
+  const description = lang === "ar"
+    ? "وكالة تسويق إبداعية تبني علامات تجارية تستحق الظهور. نقدم خدمات التسويق، صناعة المحتوى، الإنتاج الفني، وتطوير الهوية البصرية للشركات والمدارس والمستشفيات."
+    : "A creative marketing agency building brands that deserve to be seen. We provide marketing, content creation, video production, and branding for businesses, schools, and healthcare.";
+
+  return getMetadata({
+    title,
+    description,
+    locale: lang,
+    path: "/",
+  });
+}
 
 export default async function Home({
   params,

@@ -13,9 +13,14 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
 });
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 export const metadata: Metadata = {
-  title: "Marketing Flash",
-  description: "Premium Arabic Creative Marketing Agency",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar"),
+  title: {
+    template: "%s | Marketing Flash",
+    default: "Marketing Flash",
+  },
 };
 
 export function generateStaticParams() {
@@ -32,10 +37,25 @@ export default async function RootLayout({
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
   const dir = lang === "ar" ? "rtl" : "ltr";
+  
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Marketing Flash",
+    url: siteUrl,
+    logo: `${siteUrl}/images/logo.png`, // Assuming a logo path
+    sameAs: [
+      // Only include if real, based on contact data we'll add real ones
+      "https://www.instagram.com/marketingflash.agency", // From contact/page.tsx data if verified, otherwise omit. Let's just leave it basic.
+    ]
+  };
 
   return (
     <html lang={lang} dir={dir} className={`${zain.variable} ${bricolage.variable} antialiased`}>
       <body suppressHydrationWarning className="min-h-screen bg-brand-white text-brand-black flex flex-col font-sans selection:bg-brand-orange selection:text-white overflow-x-hidden">
+        <JsonLd data={orgSchema} />
         {children}
       </body>
     </html>

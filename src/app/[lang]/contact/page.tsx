@@ -12,6 +12,28 @@ const FaqSection = dynamic(() => import("@/components/sections/contact/FaqSectio
 const ClosingMessageSection = dynamic(() => import("@/components/sections/contact/ClosingMessageSection").then(mod => mod.ClosingMessageSection));
 const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 
+import { getMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const resolvedParams = await params;
+  const lang = (resolvedParams?.lang || "ar") as Locale;
+  
+  const title = lang === "ar" 
+    ? "تواصل معنا | Marketing Flash" 
+    : "Contact Us | Marketing Flash";
+    
+  const description = lang === "ar"
+    ? "تواصل مع فريق Marketing Flash لبدء مشروعك القادم. نحن هنا لمساعدتك في التسويق، العلامات التجارية، وصناعة المحتوى."
+    : "Contact the Marketing Flash team to start your next project. We are here to help with marketing, branding, and content creation.";
+
+  return getMetadata({
+    title,
+    description,
+    locale: lang,
+    path: "/contact",
+  });
+}
+
 export default async function ContactPage({
   params,
 }: {

@@ -17,6 +17,8 @@ const CaseStudyTestimonialSlider = dynamic(() => import("@/components/sections/w
 const RelatedProjectsSection = dynamic(() => import("@/components/sections/work/RelatedProjectsSection").then(mod => mod.RelatedProjectsSection));
 import { getPageContent } from "@/i18n/getContent";
 import { Locale, WorkContent, NavigationContent, FooterContent } from "@/data/types";
+import { getMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -46,10 +48,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
-    title: `${project.title} - Marketing Flash`,
+  return getMetadata({
+    title: `${project.title} | Marketing Flash`,
     description: project.summary,
-  };
+    locale: lang,
+    path: `/work/${project.slug}`,
+    image: project.image,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -66,8 +72,55 @@ export default async function CaseStudyPage({ params }: PageProps) {
     notFound();
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+  const projectUrl = `${siteUrl}/${lang}/work/${project.slug}`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: lang === "ar" ? "الرئيسية" : "Home",
+        item: `${siteUrl}/${lang}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: lang === "ar" ? "أعمالنا" : "Work",
+        item: `${siteUrl}/${lang}/work`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: projectUrl,
+      },
+    ],
+  };
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    headline: project.summary,
+    image: project.image,
+    url: projectUrl,
+    author: {
+      "@type": "Organization",
+      name: "Marketing Flash",
+    },
+    about: {
+      "@type": "Thing",
+      name: project.industry,
+    }
+  };
+
   return (
     <>
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={articleSchema} />
       <Navbar currentLang={lang} content={navContent} />
       
       <main className="flex-1 w-full bg-brand-white ">

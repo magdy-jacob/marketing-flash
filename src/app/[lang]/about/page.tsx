@@ -17,6 +17,28 @@ const TeamSection = dynamic(() => import("@/components/sections/home/TeamSection
 const AboutMemorySection = dynamic(() => import("@/components/sections/about/AboutMemorySection").then(mod => mod.AboutMemorySection));
 const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
 
+import { getMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const resolvedParams = await params;
+  const lang = (resolvedParams?.lang || "ar") as Locale;
+  
+  const title = lang === "ar" 
+    ? "من نحن | فريق الإبداع في Marketing Flash" 
+    : "About Marketing Flash | Our Creative Team";
+    
+  const description = lang === "ar"
+    ? "تعرف على قصة Marketing Flash، وكالة التسويق الإبداعية التي تجمع بين الشغف، الإستراتيجية، والتنفيذ لمساعدة الشركات والمؤسسات على النمو."
+    : "Discover the story of Marketing Flash, the creative marketing agency combining passion, strategy, and execution to help businesses grow.";
+
+  return getMetadata({
+    title,
+    description,
+    locale: lang,
+    path: "/about",
+  });
+}
+
 export default async function AboutPage({
   params,
 }: {

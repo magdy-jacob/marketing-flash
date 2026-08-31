@@ -12,14 +12,23 @@ const SelectedWorkSection = dynamic(() => import("@/components/sections/work/Sel
 const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
 const WorkStatementSection = dynamic(() => import("@/components/sections/work/WorkStatementSection").then(mod => mod.WorkStatementSection));
 
+import { getMetadata } from "@/lib/seo";
+
 export const generateMetadata = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
   const workContent = getPageContent("work", lang) as WorkContent;
-  return {
-    title: lang === "ar" ? "أعمالنا | Marketing Flash" : "Work | Marketing Flash",
+  
+  const title = lang === "ar" 
+    ? "أعمالنا | مشاريع Marketing Flash التسويقية" 
+    : "Our Work | Marketing Flash Portfolio";
+    
+  return getMetadata({
+    title,
     description: workContent.hero.description,
-  };
+    locale: lang,
+    path: "/work",
+  });
 };
 
 export default async function WorkPage({
