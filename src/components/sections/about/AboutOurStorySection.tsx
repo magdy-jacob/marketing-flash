@@ -110,7 +110,7 @@ export const AboutOurStorySection = ({ content }: AboutOurStorySectionProps) => 
   }, []);
 
   return (
-    <Section ref={sectionRef} className="relative py-24 lg:py-40 bg-brand-white overflow-hidden">
+    <Section id="our-story" ref={sectionRef} className="relative py-24 lg:py-40 bg-brand-white overflow-hidden">
       
       
 

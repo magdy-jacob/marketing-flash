@@ -7,6 +7,8 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { ContactContent } from "@/data/types";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useParams } from "next/navigation";
 
 interface ContactHeroSectionProps {
   content: ContactContent["hero"];
@@ -16,6 +18,8 @@ export const ContactHeroSection = ({ content }: ContactHeroSectionProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const params = useParams();
+  const lang = params?.lang || "ar";
 
   useGsap((gsap) => {
     if (!sectionRef.current) return;
@@ -103,12 +107,21 @@ export const ContactHeroSection = ({ content }: ContactHeroSectionProps) => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 lg:gap-6">
-              <Link href={content.ctaPrimaryLink} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1" target="_blank" rel="noopener noreferrer">
-                {content.ctaPrimary}
+              <MagneticButton className="cta-btn inline-block cursor-none">
+                <button>
+                  <Link href={content.ctaPrimaryLink} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1" target="_blank" rel="noopener noreferrer">
+                    {content.ctaPrimary}
+                  </Link>
+                </button>
+              </MagneticButton>
+              <MagneticButton className="cta-btn inline-block cursor-none">
+              <Link href={`/${lang}/work`}  className="hero-cta border-1 solid rounded-sm border-brand-black text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5  rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
+                <button>
+                  {content.ctaSecondary}
+                </button>
               </Link>
-              <Link href={content.ctaSecondaryLink}  className="hero-cta text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5 border border-soft-gray rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
-                {content.ctaSecondary}
-              </Link>
+            </MagneticButton>
+              
             </div>
             
           </div>

@@ -15,22 +15,28 @@ const CaseStudyMetaSection = dynamic(() => import("@/components/sections/work/Ca
 const WorkResultsSection = dynamic(() => import("@/components/sections/work/WorkResultsSection").then(mod => mod.WorkResultsSection));
 const CaseStudyTestimonialSlider = dynamic(() => import("@/components/sections/work/CaseStudyTestimonialSlider").then(mod => mod.CaseStudyTestimonialSlider));
 const RelatedProjectsSection = dynamic(() => import("@/components/sections/work/RelatedProjectsSection").then(mod => mod.RelatedProjectsSection));
-import { getPageContent } from "@/i18n/getContent";
-import { Locale, WorkContent, NavigationContent, FooterContent } from "@/data/types";
+import { getWorkProject, getWorkContent, getHomeContent, getNavigation, getFooter, getAllProjectsStatic } from "@/lib/api";
+import { Locale } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyTracker } from "@/components/analytics/CaseStudyTracker";
+import { CtaSection } from "@/components/sections/home/CtaSection";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
 }
 
+// Allow on-demand rendering for slugs published after the last build.
+// Pre-generated slugs (from generateStaticParams) are still served from
+// the static cache; new slugs are rendered dynamically on first request.
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
-  const arProjects = (getPageContent("work", "ar") as WorkContent).selectedWork.projects;
-  const enProjects = (getPageContent("work", "en") as WorkContent).selectedWork.projects;
+  // Use the bare public client — no cookies, safe at build time.
+  const projects = await getAllProjectsStatic();
   
-  const arParams = arProjects.map((p) => ({ lang: "ar", slug: p.slug }));
-  const enParams = enProjects.map((p) => ({ lang: "en", slug: p.slug }));
+  const arParams = projects.map((p) => ({ lang: "ar", slug: p.slug }));
+  const enParams = projects.map((p) => ({ lang: "en", slug: p.slug }));
   
   return [...arParams, ...enParams];
 }
@@ -39,9 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   const slug = resolvedParams?.slug;
-  
-  const workContent = getPageContent("work", lang) as WorkContent;
-  const project = workContent.selectedWork.projects.find((p) => p.slug === slug);
+  const project = await getWorkProject(slug, lang);
 
   if (!project) {
     return {
@@ -63,17 +67,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   const slug = resolvedParams?.slug;
-  
-  const workContent = getPageContent("work", lang) as WorkContent;
-  const navContent = getPageContent("navigation", lang) as NavigationContent;
-  const footerContent = getPageContent("footer", lang) as FooterContent;
-  const project = workContent.selectedWork.projects.find((p) => p.slug === slug);
+  const project = await getWorkProject(slug, lang);
 
   if (!project) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+  const workContent = await getWorkContent(lang);
+  const navContent = await getNavigation(lang);
+  const footerContent = await getFooter(lang);
+  const homeContentData = await getHomeContent(lang);
+
+  if (!project) {
+    notFound();
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
   const projectUrl = `${siteUrl}/${lang}/work/${project.slug}`;
 
   const breadcrumbSchema = {
@@ -128,16 +137,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <CaseStudyTracker project={project} lang={lang} />
         <CaseStudyHeroSection project={project} lang={lang} />
         <ProjectInformationSection project={project} lang={lang} />
-        <CaseStudyProblemSection project={project} lang={lang} />
-        <WorkProcessSection content={project.solutionProcess} />
-        <CaseStudyCreativeDirections content={project.creativeDirections} lang={lang} />
-        <CaseStudyDesignGallery content={project.designGallery} lang={lang} />
-        <CaseStudyReelsSection content={project.reels} lang={lang} />
-        <CaseStudyMetaSection content={project.metaPerformance} lang={lang} />
+        {project.problem && <CaseStudyProblemSection project={project} lang={lang} />}
+        {project.solutionProcess && <WorkProcessSection content={project.solutionProcess} />}
+        {project.creativeDirections && <CaseStudyCreativeDirections content={project.creativeDirections} lang={lang} />}
+        {project.designGallery && <CaseStudyDesignGallery content={project.designGallery} lang={lang} />}
+        {project.reels && <CaseStudyReelsSection content={project.reels} lang={lang} />}
+        {project.metaPerformance && <CaseStudyMetaSection content={project.metaPerformance} lang={lang} />}
         {project.results && <WorkResultsSection content={project.results} />}
-        <CaseStudyTestimonialSlider content={project.testimonials} lang={lang} />
-        <RelatedProjectsSection currentProjectSlug={project.slug} allProjects={workContent.selectedWork.projects} lang={lang} />
-        {/* Placeholder for future sections: Challenge, Discovery, Strategy, Results, etc. */}
+        {project.testimonials && <CaseStudyTestimonialSlider content={project.testimonials} lang={lang} />}
+        <RelatedProjectsSection currentProjectSlug={project.slug} allProjects={workContent?.selectedWork?.projects ?? []} lang={lang} />
+        <CtaSection content={homeContentData.cta} />
       </main>
       
       <Footer lang={lang} content={footerContent} />

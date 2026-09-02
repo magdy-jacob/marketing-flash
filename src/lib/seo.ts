@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Locale } from "@/data/types";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
 
 interface MetadataProps {
   title: string;

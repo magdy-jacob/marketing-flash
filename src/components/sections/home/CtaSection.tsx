@@ -1,11 +1,14 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { HomeContent } from "@/data/types";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface CtaSectionProps {
   content: {
@@ -13,10 +16,13 @@ interface CtaSectionProps {
     headlineLine2: string;
     buttonText: string;
   };
+  href?: string;
 }
 
-export const CtaSection = ({ content }: CtaSectionProps) => {
+export const CtaSection = ({ content, href }: CtaSectionProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const params = useParams();
+  const lang = params?.lang || "ar";
 
   useGsap((gsap) => {
     if (!sectionRef.current) return;
@@ -54,7 +60,7 @@ export const CtaSection = ({ content }: CtaSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} noContainer className="relative bg-brand-white overflow-hidden w-full">
+    <Section ref={sectionRef} noContainer className="relative bg-brand-white overflow-hidden w-full" data-cursor-bg="orange">
       {/* Background layer animated via GSAP clip-path */}
       <div className="cta-bg absolute inset-0 bg-brand-orange z-0 origin-bottom" />
       
@@ -65,12 +71,18 @@ export const CtaSection = ({ content }: CtaSectionProps) => {
             <span>{content.headlineLine1}</span>
             <span>{content.headlineLine2}</span>
           </h2>
-
-          <button className="cta-btn group flex items-center justify-center gap-4 bg-brand-black-section text-brand-white px-10 py-4 lg:py-5 rounded-sm hover:bg-brand-black-blue transition-colors duration-300">
-            <span className="text-base lg:text-lg font-bold tracking-wide">
-              {content.buttonText}
-            </span>
-          </button>
+          <MagneticButton className="cta-btn inline-block cursor-none">
+            <Link 
+              href={href || `/${lang}/contact`} 
+              target={href?.startsWith("http") ? "_blank" : undefined}
+              rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="group flex items-center justify-center gap-4 bg-brand-black-section text-brand-white px-10 py-4 lg:py-5 rounded-sm hover:bg-brand-black-blue transition-colors duration-300 cursor-none"
+            >
+              <button className="text-base lg:text-lg font-bold tracking-wide">
+                {content.buttonText}
+              </button>
+            </Link>
+          </MagneticButton>
 
         </div>
       </Container>

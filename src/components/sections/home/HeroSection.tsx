@@ -6,6 +6,7 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { HomeContent } from "@/data/types";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface HeroSectionProps {
   content: HomeContent["hero"];
@@ -134,14 +135,18 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           </div>
 
           {/* Circle Button / Graphic */}
-          <div className="flex items-center group relative w-48 h-16">
+          <MagneticButton 
+            className="flex items-center group relative w-48 h-16 cursor-none" 
+            role="button"
+            data-cursor="button"
+          >
             <div className="absolute end-0 w-16 h-16 rounded-full border border-brand-black/20 flex items-center justify-center group-hover:border-brand-orange transition-colors duration-300">
               <span className="text-brand-orange font-bold text-xl mt-2">*</span>
             </div>
-            <span className="font-bold text-brand-orange text-sm uppercase tracking-widest relative z-10 me-12 group-hover:me-14 transition-all duration-300">
+            <span className="font-bold text-brand-orange text-sm uppercase tracking-widest relative z-10 me-12 group-hover:me-14 transition-all duration-300 pointer-events-none">
               {content.cta}
             </span>
-          </div>
+          </MagneticButton>
 
           {/* Paragraph */}
           <div className="max-w-md text-sm text-brand-gray leading-relaxed text-center lg:text-start">

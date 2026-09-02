@@ -1,16 +1,21 @@
 import { MetadataRoute } from "next";
-import { getPageContent } from "@/i18n/getContent";
-import { WorkContent } from "@/data/types";
+import { getAllProjectsStatic } from "@/lib/api";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Always render fresh — never cache the sitemap between deployments.
+// New published projects must appear without requiring a rebuild.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static routes
   const routes = ["", "/about", "/contact", "/work"];
 
-  // Fetch project slugs from local data (slugs are the same across locales)
-  const workContent = getPageContent("work", "ar") as WorkContent;
-  const projectSlugs = workContent.selectedWork.projects.map((p) => `/work/${p.slug}`);
+  // Always fetch current published projects from Supabase (bare client, no cookies)
+  // This keeps the sitemap up-to-date without requiring a rebuild.
+  const projects = await getAllProjectsStatic();
+  const projectSlugs = projects.map((p) => `/work/${p.slug}`);
 
   const allPaths = [...routes, ...projectSlugs];
 

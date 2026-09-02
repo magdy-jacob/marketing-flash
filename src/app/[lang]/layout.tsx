@@ -15,11 +15,14 @@ const bricolage = Bricolage_Grotesque({
 
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getSiteSettings } from "@/lib/api";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com"),
   title: {
     template: "%s | Marketing Flash",
     default: "Marketing Flash",
@@ -34,14 +37,15 @@ export default async function RootLayout({
   children,
   params,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode; 
   params: Promise<{ lang: string }>;
 }>) {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
   const dir = lang === "ar" ? "rtl" : "ltr";
   
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.vercel.app/ar";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
+  const socials = await getSiteSettings<Record<string, string>>("socials");
 
   const orgSchema = {
     "@context": "https://schema.org",
@@ -50,14 +54,18 @@ export default async function RootLayout({
     url: siteUrl,
     logo: `${siteUrl}/images/logo.png`, // Assuming a logo path
     sameAs: [
-      // Only include if real, based on contact data we'll add real ones
-      "https://www.instagram.com/marketingflash.agency", // From contact/page.tsx data if verified, otherwise omit. Let's just leave it basic.
-    ]
+      socials.instagram,
+      socials.facebook,
+      socials.tiktok,
+      socials.youtube
+    ].filter(Boolean)
   };
 
   return (
     <html lang={lang} dir={dir} className={`${zain.variable} ${bricolage.variable} antialiased`}>
       <body suppressHydrationWarning className="min-h-screen bg-brand-white text-brand-black flex flex-col font-sans selection:bg-brand-orange selection:text-white overflow-x-hidden">
+        <CustomCursor />
+        <BackToTop />
         <JsonLd data={orgSchema} />
         {children}
         <MetaPixel />

@@ -73,7 +73,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
   }, []);
 
   return (
-    <Section ref={sectionRef} className="bg-brand-black-section py-24 lg:py-48 overflow-hidden" noContainer>
+    <Section ref={sectionRef} id="selected-work" className="bg-brand-black-section py-24 lg:py-48 overflow-hidden" noContainer>
       <Container className="max-w-7xl mx-auto flex flex-col items-center">
         
         {/* Section Heading */}
@@ -100,18 +100,29 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                 {/* Image Section (50-60%) */}
                 <div className="project-image-wrapper w-full lg:w-[55%]">
                   <div 
-                    className="w-full h-full relative rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-[16/10] group cursor-pointer animate-float shadow-xl shadow-brand-black/20"
+                    className="w-full h-full relative rounded-2xl animate-float shadow-xl shadow-brand-black/20"
                     style={{ animationDelay: `${index * 1.8}s` }}
                   >
-                    <Link href={`/${lang}/work/${project.slug}`} className="block w-full h-full relative">
-                      <div className="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors duration-500 z-10" />
+                    <Link 
+                      href={`/${lang}/work/${project.slug}`} 
+                      className="block w-full h-full relative group overflow-hidden rounded-2xl aspect-[4/3] lg:aspect-[16/10] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange"
+                      aria-label={`${project.ctaText}: ${project.title}`}
+                      data-cursor="project"
+                    >
+                      <div className="absolute inset-0 bg-brand-black/10 group-hover:bg-brand-black/30 transition-colors duration-500 z-10" />
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         sizes="(max-width: 1024px) 100vw, 55vw"
                       />
+                      
+                      {/* Image Overlay CTA Pill */}
+                      <div className="absolute bottom-6 ltr:right-6 rtl:left-6 z-20 flex items-center gap-2 bg-brand-white text-brand-black px-5 py-2.5 md:py-3 rounded-full font-bold text-sm md:text-base shadow-xl transition-all duration-500 ease-out lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
+                        {project.ctaText}
+                        <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 transition-transform duration-300 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:-translate-y-1" />
+                      </div>
                     </Link>
                   </div>
                 </div>
@@ -130,8 +141,13 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-3xl lg:text-5xl font-black text-brand-white mb-6 leading-[1.2] tracking-tight">
-                    {project.title}
+                  <h3 className="text-3xl lg:text-5xl font-black mb-6 leading-[1.2] tracking-tight">
+                    <Link 
+                      href={`/${lang}/work/${project.slug}`}
+                      className="text-brand-white hover:text-brand-orange transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
 
                   {/* Description */}
@@ -140,7 +156,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                   </p>
 
                   {/* Metadata (Services & Result) */}
-                  <div className="flex flex-col sm:flex-row gap-8 mb-10 pb-10 border-b border-brand-black/5">
+                  <div className="flex flex-col sm:flex-row gap-8 mb-5 pb-5 border-b border-brand-black/5">
                     {project.services && project.services.length > 0 && (
                       <div className="flex-1">
                         <span className="block text-xs font-bold text-brand-gray/50 uppercase tracking-wider mb-2">Services</span>
@@ -168,10 +184,10 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                   <div>
                     <Link 
                       href={`/${lang}/work/${project.slug}`} 
-                      className="inline-flex items-center gap-2 text-lg font-bold text-brand-white group/cta transition-colors hover:text-brand-orange"
+                      className="inline-flex items-center gap-2 text-lg font-bold text-brand-orange group/cta transition-all duration-300 hover:text-brand-white border-b-2 border-brand-orange/30 hover:border-brand-orange pb-1"
                     >
                       {project.ctaText}
-                      <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover/cta:translate-x-1 ltr:group-hover/cta:translate-x-1 rtl:group-hover/cta:-translate-x-1 group-hover/cta:-translate-y-1" />
+                      <ArrowUpRight className="w-5 h-5 text-brand-orange transition-transform duration-300 ltr:group-hover/cta:translate-x-1 rtl:group-hover/cta:-translate-x-1 group-hover/cta:-translate-y-1" />
                     </Link>
                   </div>
 

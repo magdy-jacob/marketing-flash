@@ -1,4 +1,5 @@
 import { ContactContent } from "../types";
+import { siteConfig } from "../siteConfig";
 
 export const contactContent: ContactContent = {
   hero: {
@@ -7,7 +8,7 @@ export const contactContent: ContactContent = {
     titleLine3: "تبدأ صح.",
     description: "من أول فكرة لحد آخر تفصيلة، إحنا هنا عشان نفهم احتياجك ونحوّل فكرتك لخطوة واضحة.",
     ctaPrimary: "تواصل معنا الآن",
-    ctaPrimaryLink: "https://wa.me/123456789", // Using a placeholder since no shared config found
+    ctaPrimaryLink: siteConfig.contact.whatsapp,
     ctaSecondary: "اعرف أكتر عن خدماتنا",
     ctaSecondaryLink: "/work",
   },
@@ -136,17 +137,17 @@ export const contactContent: ContactContent = {
     leftHeading: "خليك قريب.",
     leftSubheading: "تابع شغلنا، وشوف إحنا بنعمل إيه.",
     socials: [
-      { label: "Instagram", icon: "instagram", url: "https://instagram.com/marketingflash" },
-      { label: "Facebook", icon: "facebook", url: "https://facebook.com/marketingflash" },
-      { label: "TikTok", icon: "tiktok", url: "https://tiktok.com/@marketingflash" },
-      { label: "YouTube", icon: "youtube", url: "https://youtube.com/marketingflash" }
+      { label: "Instagram", icon: "instagram", url: siteConfig.socials.instagram },
+      { label: "Facebook", icon: "facebook", url: siteConfig.socials.facebook },
+      { label: "TikTok", icon: "tiktok", url: siteConfig.socials.tiktok },
+      { label: "YouTube", icon: "youtube", url: siteConfig.socials.youtube }
     ],
     rightHeading: "مش بتحب الفورم؟ ولا يهمك.",
     rightSubheading: "تواصل معانا بالطريقة اللي تريحك.",
     details: [
-      { label: "Email", value: "hello@marketingflash.com", icon: "email", url: "mailto:hello@marketingflash.com" },
-      { label: "Phone", value: "+20 100 000 0000", icon: "phone", url: "tel:+201000000000" },
-      { label: "WhatsApp", value: "+20 100 000 0000", icon: "whatsapp", url: "https://wa.me/201000000000" }
+      { label: "Email", value: siteConfig.contact.email, icon: "email", url: `mailto:${siteConfig.contact.email}` },
+      { label: "Phone", value: siteConfig.contact.phoneDisplay, icon: "phone", url: `tel:${siteConfig.contact.phoneTel}` },
+      { label: "WhatsApp", value: siteConfig.contact.phoneDisplay, icon: "whatsapp", url: siteConfig.contact.whatsapp }
     ]
   },
   faq: {

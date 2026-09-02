@@ -6,6 +6,8 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { HomeContent } from "@/data/types";
+import { useParams } from "next/navigation";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface IntroSectionProps {
   content: HomeContent["intro"];
@@ -13,6 +15,8 @@ interface IntroSectionProps {
 
 export const IntroSection = ({ content }: IntroSectionProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const params = useParams();
+  const lang = params?.lang || "ar";
 
   useGsap((gsap) => {
     if (!sectionRef.current) return;
@@ -70,10 +74,14 @@ export const IntroSection = ({ content }: IntroSectionProps) => {
             {content.subtext}
           </p>
 
-          <Link href="/contact" className="statement-cta inline-block text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-widest uppercase text-brand-orange hover:text-brand-orange/80 transition-colors duration-300 relative group">
+          <MagneticButton className="cta-btn inline-block cursor-none">
+          <Link href={`/${lang}/contact`} className="statement-cta inline-block text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-widest uppercase text-brand-orange hover:text-brand-orange/80 transition-colors duration-300 relative group">
+            <button>
             {content.cta}
             <span className="absolute -bottom-2 left-0 right-0 h-[1px] bg-brand-orange/30 group-hover:bg-brand-orange transition-colors duration-300" />
+            </button>
           </Link>
+          </MagneticButton>
 
         </div>
       </Container>

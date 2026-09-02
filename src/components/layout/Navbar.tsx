@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { navigation } from "@/data/navigation";
 import { Container } from "./Container";
 import { useGsap } from "@/hooks/useGsap";
 import { Locale, NavigationContent } from "@/data/types";
@@ -13,13 +12,17 @@ import { Logo } from "@/components/ui/Logo";
 interface NavbarProps {
   content: NavigationContent;
   currentLang: Locale;
+  ctaLink?: string;
 }
 
-export function Navbar({ content, currentLang }: NavbarProps) {
+export function Navbar({ content, currentLang, ctaLink }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const finalCtaLink = ctaLink || `/${currentLang}/contact`;
+  const isExternalCta = finalCtaLink.startsWith("http");
 
   // Initial Load Animation
   useGsap((gsap) => {
@@ -122,7 +125,9 @@ export function Navbar({ content, currentLang }: NavbarProps) {
 
             {/* Primary CTA (Desktop) */}
             <Link
-              href={`/${currentLang}/contact`}
+              href={finalCtaLink}
+              target={isExternalCta ? "_blank" : undefined}
+              rel={isExternalCta ? "noopener noreferrer" : undefined}
               className="nav-item hidden lg:inline-flex items-center justify-center bg-brand-orange text-brand-white font-bold text-sm px-6 py-2.5 rounded-[3px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
             >
               {content.cta}
@@ -172,7 +177,9 @@ export function Navbar({ content, currentLang }: NavbarProps) {
           })}
           
           <Link
-            href={`/${currentLang}/contact`}
+            href={finalCtaLink}
+            target={isExternalCta ? "_blank" : undefined}
+            rel={isExternalCta ? "noopener noreferrer" : undefined}
             onClick={() => setIsOpen(false)}
             className="mobile-nav-item mt-8 bg-brand-orange text-brand-white font-bold text-lg px-12 py-4 rounded-[3px] w-full max-w-xs text-center"
           >

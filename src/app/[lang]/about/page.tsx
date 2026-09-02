@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { getPageContent } from "@/i18n/getContent";
-import { Locale, NavigationContent, FooterContent, AboutContent, HomeContent } from "@/data/types";
+import { getPageSections, getPageSeo, getNavigation, getFooter } from "@/lib/api";
+import { Locale } from "@/data/types";
 import { AboutHeroSection } from "@/components/sections/about/AboutHeroSection";
 import dynamic from "next/dynamic";
 
@@ -22,18 +22,14 @@ import { getMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
+  const seo = await getPageSeo("about", lang);
   
-  const title = lang === "ar" 
-    ? "من نحن | فريق الإبداع في Marketing Flash" 
-    : "About Marketing Flash | Our Creative Team";
-    
-  const description = lang === "ar"
-    ? "تعرف على قصة Marketing Flash، وكالة التسويق الإبداعية التي تجمع بين الشغف، الإستراتيجية، والتنفيذ لمساعدة الشركات والمؤسسات على النمو."
-    : "Discover the story of Marketing Flash, the creative marketing agency combining passion, strategy, and execution to help businesses grow.";
+  // Minimal technical fallback if DB is empty
+  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
 
   return getMetadata({
-    title,
-    description,
+    title: seo.seo_title || defaultTitle,
+    description: seo.seo_description || "",
     locale: lang,
     path: "/about",
   });
@@ -46,29 +42,24 @@ export default async function AboutPage({
 }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const navContent = getPageContent("navigation", lang) as NavigationContent;
-  const footerContent = getPageContent("footer", lang) as FooterContent;
-  const aboutContent = getPageContent("about", lang) as AboutContent;
-  const homeContent = getPageContent("home", lang) as HomeContent;
+  const navContent = await getNavigation(lang);
+  const footerContent = await getFooter(lang);
+  const sections = await getPageSections("about", lang);
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
-      <AboutHeroSection content={aboutContent.hero} />
-      <AboutStorySection content={aboutContent.story} />
-      <AboutOurStorySection content={aboutContent.ourStory} />
-      <AboutJourneySection content={aboutContent.journey} />
-      
-      <AboutPhilosophySection content={aboutContent.philosophy} />
-      <AboutCapabilitiesSection content={aboutContent.capabilities} />
-
-      
-      <TeamSection content={homeContent.team} />
-      <AboutBeliefsDarkSection content={aboutContent.beliefsDark} />
-      <AboutWorkTogetherSection content={aboutContent.workTogether} />
-      <AboutResultsSection content={aboutContent.results} />
-      <CtaSection content={aboutContent.cta} />
-      
+      <AboutHeroSection content={sections.hero} />
+      <AboutStorySection content={sections.story} />
+      <AboutOurStorySection content={sections.ourStory} />
+      <AboutJourneySection content={sections.journey} />
+      <AboutPhilosophySection content={sections.philosophy} />
+      <AboutCapabilitiesSection content={sections.capabilities} />
+      <AboutBeliefsDarkSection content={sections.beliefsDark} />
+      <AboutWorkTogetherSection content={sections.workTogether} />
+      <AboutResultsSection content={sections.results} />
+      <AboutMemorySection content={sections.memory} />
+      <CtaSection content={sections.cta} />
       <Footer content={footerContent} lang={lang} />
     </main>
   );

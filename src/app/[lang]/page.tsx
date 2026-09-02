@@ -1,65 +1,86 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/home/HeroSection";
+import { ClientLogosSection } from "@/components/sections/home/ClientLogosSection";
 import dynamic from "next/dynamic";
 
 const IntroSection = dynamic(() => import("@/components/sections/home/IntroSection").then(mod => mod.IntroSection));
 const StatementSection = dynamic(() => import("@/components/sections/home/StatementSection").then(mod => mod.StatementSection));
 const HowWeThinkSection = dynamic(() => import("@/components/sections/home/HowWeThinkSection").then(mod => mod.HowWeThinkSection));
 const ServicesSection = dynamic(() => import("@/components/sections/home/ServicesSection").then(mod => mod.ServicesSection));
-const WorkSection = dynamic(() => import("@/components/sections/home/WorkSection").then(mod => mod.WorkSection));
+const SelectedWorkSection = dynamic(() => import("@/components/sections/work/SelectedWorkSection").then(mod => mod.SelectedWorkSection));
 const TeamSection = dynamic(() => import("@/components/sections/home/TeamSection").then(mod => mod.TeamSection));
 const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
 const FinalStatementSection = dynamic(() => import("@/components/sections/home/FinalStatementSection").then(mod => mod.FinalStatementSection));
 const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
-import { getPageContent } from "@/i18n/getContent";
-import { Locale, HomeContent, NavigationContent, FooterContent } from "@/data/types";
+import { getPageSections, getActiveServices, getPublishedProjects, getActiveTeamMembers, getPageSeo, getNavigation, getFooter } from "@/lib/api";
+import { Locale } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
+  const seo = await getPageSeo("home", lang);
   
-  const title = lang === "ar" 
-    ? "Marketing Flash | وكالة تسويق إبداعية" 
-    : "Marketing Flash | Creative Marketing Agency";
-    
-  const description = lang === "ar"
-    ? "وكالة تسويق إبداعية تبني علامات تجارية تستحق الظهور. نقدم خدمات التسويق، صناعة المحتوى، الإنتاج الفني، وتطوير الهوية البصرية للشركات والمدارس والمستشفيات."
-    : "A creative marketing agency building brands that deserve to be seen. We provide marketing, content creation, video production, and branding for businesses, schools, and healthcare.";
-
+  // Minimal technical fallback if DB is empty
+  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
+  
   return getMetadata({
-    title,
-    description,
+    title: seo.seo_title || defaultTitle,
+    description: seo.seo_description || "",
     locale: lang,
     path: "/",
   });
 }
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const homeContent = getPageContent("home", lang) as HomeContent;
-  const navContent = getPageContent("navigation", lang) as NavigationContent;
-  const footerContent = getPageContent("footer", lang) as FooterContent;
+  
+  const sections = await getPageSections("home", lang);
+  const navContent = await getNavigation(lang);
+  const footerContent = await getFooter(lang);
+  
+  // Reconstruct relational data
+  const services = await getActiveServices(lang);
+  const projects = await getPublishedProjects(lang);
+  const team = await getActiveTeamMembers(lang);
+
+  const servicesContent = {
+    ...sections.services,
+    items: services
+  };
+  
+  // Format projects exactly as the component expects
+  const workContent = {
+    ...sections.work,
+    projects: projects.map(p => ({
+      id: p.slug,
+      title: p.title,
+      category: p.category,
+      image: p.image || p.cover_image_url
+    }))
+  };
+  
+  const teamContent = {
+    ...sections.team,
+    members: team
+  };
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
-      <HeroSection content={homeContent.hero} />
-      <IntroSection content={homeContent.intro} />
-      <StatementSection content={homeContent.statement} />
-      <HowWeThinkSection content={homeContent.howWeThink} />
-      <ServicesSection content={homeContent.services} />
-      <WorkSection content={homeContent.work} />
-      <TeamSection content={homeContent.team} />
-      <AboutResultsSection content={homeContent.stats} />
-      <FinalStatementSection content={homeContent.finalStatement} />
-      <CtaSection content={homeContent.cta} />
+      <HeroSection content={sections.hero} />
+      <ClientLogosSection />
+      <IntroSection content={sections.intro} />
+      <StatementSection content={sections.statement} />
+      <HowWeThinkSection content={sections.howWeThink} />
+      <ServicesSection content={servicesContent} />
+      <SelectedWorkSection content={workContent} />
+      <TeamSection content={teamContent} />
+      <AboutResultsSection content={sections.stats} />
+      <FinalStatementSection content={sections.finalStatement} />
+      <CtaSection content={sections.cta} />
       <Footer content={footerContent} lang={lang} />
     </main>
   );

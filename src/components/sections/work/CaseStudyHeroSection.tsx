@@ -92,7 +92,15 @@ export const CaseStudyHeroSection = ({ project, lang }: CaseStudyHeroSectionProp
                 </div>
               ) : (
                 <div className="w-12 h-12 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange font-bold text-xl">
-                  {project.client.charAt(0)}
+                  {project.client ? (
+                  <span className="font-bold text-brand-orange text-lg lg:text-xl relative z-10 flex items-center justify-center w-full h-full">
+                    {project.client.charAt(0).toUpperCase()}
+                  </span>
+                ) : (
+                  <span className="font-bold text-brand-orange text-lg lg:text-xl relative z-10 flex items-center justify-center w-full h-full">
+                    ?
+                  </span>
+                )}
                 </div>
               )}
               <span className="text-xl font-bold text-brand-black">

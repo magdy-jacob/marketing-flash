@@ -1,5 +1,5 @@
-import { Locale, NavigationContent, FooterContent, WorkContent, HomeContent } from "@/data/types";
-import { getPageContent } from "@/i18n/getContent";
+import { Locale } from "@/data/types";
+import { getPageSections, getPublishedProjects, getPageSeo, getNavigation, getFooter } from "@/lib/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaSection } from "@/components/sections/home/CtaSection";
@@ -17,49 +17,52 @@ import { getMetadata } from "@/lib/seo";
 export const generateMetadata = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
-  const workContent = getPageContent("work", lang) as WorkContent;
+  const seo = await getPageSeo("work", lang);
   
-  const title = lang === "ar" 
-    ? "أعمالنا | مشاريع Marketing Flash التسويقية" 
-    : "Our Work | Marketing Flash Portfolio";
+  // Fallback to section description if seo_description is missing
+  const sections = await getPageSections("work", lang);
+  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
     
   return getMetadata({
-    title,
-    description: workContent.hero.description,
+    title: seo.seo_title || defaultTitle,
+    description: seo.seo_description || sections.hero?.description || "",
     locale: lang,
     path: "/work",
   });
 };
 
-export default async function WorkPage({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}) {
+export default async function Work({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const navContent = getPageContent("navigation", lang) as NavigationContent;
-  const footerContent = getPageContent("footer", lang) as FooterContent;
-  const workContent = getPageContent("work", lang) as WorkContent;
-  const homeContent = getPageContent("home", lang) as HomeContent;
+  const sections = await getPageSections("work", lang);
+  const homeSections = await getPageSections("home", lang);
+  const navContent = await getNavigation(lang);
+  const footerContent = await getFooter(lang);
+
+  // Reconstruct relational data
+  const projects = await getPublishedProjects(lang);
+  const selectedWorkContent = {
+    ...sections.selectedWork,
+    projects: projects
+  };
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
       <Navbar content={navContent} currentLang={lang} />
       
-      <WorkHeroSection content={workContent.hero} />
+      <WorkHeroSection content={sections.hero} />
       
-      <WorkProcessSection content={workContent.processAfterPublishing} />
+      <SelectedWorkSection content={selectedWorkContent} />
       
-      <WorkBrandSystemSection content={workContent.brandSystem} />
+      <WorkProcessSection content={sections.processAfterPublishing} />
       
-      <SelectedWorkSection content={workContent.selectedWork} />
+      <WorkBrandSystemSection content={sections.brandSystem} />
       
-      <AboutResultsSection content={workContent.results} />
+      <AboutResultsSection content={sections.results} />
       
-      <WorkStatementSection content={workContent.statement} />
+      <WorkStatementSection content={sections.statement} />
       
-      <CtaSection content={homeContent.cta} />
+      <CtaSection content={homeSections.cta} />
       
       <Footer content={footerContent} lang={lang} />
     </main>

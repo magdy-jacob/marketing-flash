@@ -5,18 +5,21 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { ContactContent, Locale } from "@/data/types";
 import { useGsap } from "@/hooks/useGsap";
-import Link from "next/link";
 import { useEffect } from "react";
 import { trackFormStart, trackFormStep, trackFormAbandon, trackLead } from "@/lib/analytics";
+import { submitContactForm } from "@/app/actions/contact";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface ProjectInquirySectionProps {
   content: ContactContent["inquiry"];
   lang: Locale;
+  whatsappLink: string;
 }
 
-export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionProps) => {
+export const ProjectInquirySection = ({ content, lang, whatsappLink }: ProjectInquirySectionProps) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const isRtl = lang === "ar";
 
@@ -40,6 +43,21 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#project-inquire") {
+      setTimeout(() => {
+        const el = document.getElementById("project-inquire");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+        // Clear hash after starting the scroll
+        setTimeout(() => {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }, 500);
+      }, 300); // Give layout/GSAP time to initialize
+    }
+  }, []);
 
   useGsap((gsap) => {
     if (!formRef.current) return;
@@ -110,7 +128,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
     return isValid;
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (validateStep(currentStep)) {
       if (currentStep === 0) {
         trackFormStart(lang);
@@ -126,15 +144,30 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
           behavior: 'smooth'
         });
       } else {
-        if (!isSubmitted) {
-          trackLead({
-            industry: formData.industry,
-            timeline: formData.timeline,
-            budget: formData.budget,
-            primary_services: formData.primaryServices,
-            contact_method: formData.contactMethod
-          }, lang);
-          setIsSubmitted(true);
+        if (!isSubmitted && !isSubmitting) {
+          setIsSubmitting(true);
+          try {
+            // Track in analytics
+            trackLead({
+              industry: formData.industry,
+              timeline: formData.timeline,
+              budget: formData.budget,
+              primary_services: formData.primaryServices,
+              contact_method: formData.contactMethod
+            }, lang);
+
+            // Submit to Supabase
+            const url = typeof window !== "undefined" ? window.location.href : "";
+            await submitContactForm(formData, lang, url);
+
+            setIsSubmitted(true);
+          } catch (e) {
+            console.error("Form submission failed:", e);
+            // Optionally show error to user, or proceed to success screen anyway
+            setIsSubmitted(true);
+          } finally {
+            setIsSubmitting(false);
+          }
         }
       }
     }
@@ -175,7 +208,7 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
   const inputClass = "w-full bg-white border border-gray-200 text-brand-black px-4 py-3 rounded-[4px] focus:outline-none focus:border-brand-orange transition-colors duration-200 placeholder-gray-400 font-medium";
 
   return (
-    <Section className="py-20 lg:py-32 bg-soft-gray w-full" noContainer>
+    <Section id="project-inquire" className="py-20 lg:py-32 bg-soft-gray w-full" noContainer>
       <Container>
         <div ref={formRef} className="max-w-6xl mx-auto">
           {isSubmitted ? (
@@ -183,20 +216,16 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
               <h3 className="text-4xl lg:text-5xl font-black text-brand-orange mb-6">{content.success.title}</h3>
               <p className="text-lg lg:text-xl text-brand-gray mb-12">{content.success.message}</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <MagneticButton className="cta-btn inline-block cursor-none">
                 <a
-                  href="https://wa.me/123456789"
+                  href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-brand-orange text-white font-bold py-4 px-8 rounded-[4px] w-full sm:w-auto hover:bg-orange-600 transition-colors"
-                >
+                  className="bg-brand-orange text-white font-bold py-4 px-8 rounded-[4px] w-full border-1 solid border-brand-orange sm:w-auto hover:border-brand-black hover:bg-brand-orange-light hover:text-brand-black transition-all duration-300"
+                  >
                   {content.success.ctaPrimary}
                 </a>
-                <Link
-                  href={`/${lang}`}
-                  className="border border-gray-dark text-brand-black font-bold py-4 px-8 rounded-[4px] w-full sm:w-auto hover:bg-soft-gray transition-colors"
-                >
-                  {content.success.ctaSecondary}
-                </Link>
+                  </MagneticButton>
               </div>
             </div>
           ) : (
@@ -500,9 +529,12 @@ export const ProjectInquirySection = ({ content, lang }: ProjectInquirySectionPr
                   
                   <button
                     onClick={handleNext}
-                    className="bg-brand-orange text-white font-bold px-10 py-4 rounded-[4px] hover:bg-orange-600 transition-all hover:-translate-y-1 active:translate-y-0"
+                    disabled={isSubmitting}
+                    className="bg-brand-orange text-white font-bold px-10 py-4 rounded-[4px] hover:bg-orange-600 transition-all hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {currentStep === 5 ? content.navigation.submit : content.navigation.next}
+                    {isSubmitting 
+                      ? (isRtl ? "جاري الإرسال..." : "Submitting...") 
+                      : (currentStep === 5 ? content.navigation.submit : content.navigation.next)}
                   </button>
                 </div>
 

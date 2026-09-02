@@ -7,6 +7,8 @@ import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { WorkContent } from "@/data/types";
 import Link from "next/link";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useParams } from "next/navigation";
 
 interface WorkHeroSectionProps {
   content: WorkContent["hero"];
@@ -16,6 +18,16 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const params = useParams();
+  const lang = params?.lang || "ar"; // Fallback to "ar" just in case
+
+  const handleScrollToStory = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const element = document.getElementById("selected-work");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   useGsap((gsap) => {
     if (!sectionRef.current) return;
@@ -104,12 +116,20 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 lg:gap-6">
-              <Link href={content.ctaPrimaryLink} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1">
-                {content.ctaPrimary}
+              <MagneticButton className="cta-btn inline-block cursor-none">
+                <Link href="#selected-work" onClick={handleScrollToStory} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1 block">
+                  <button>
+                    {content.ctaPrimary}
+                  </button>
+                </Link>
+              </MagneticButton>
+            <MagneticButton className="cta-btn inline-block cursor-none">
+              <Link href={`/${lang}/contact`}  className="hero-cta border-1 solid rounded-sm border-brand-black text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5  rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
+                <button>
+                  {content.ctaSecondary}
+                </button>
               </Link>
-              <Link href={content.ctaSecondaryLink}  className="hero-cta text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5 border border-soft-gray rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
-                {content.ctaSecondary}
-              </Link>
+            </MagneticButton>
             </div>
             
           </div>
