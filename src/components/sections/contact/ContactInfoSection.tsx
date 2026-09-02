@@ -121,7 +121,7 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
         
         {/* PART 01 - BUBBLE STEPS */}
         <div className="mb-24 lg:mb-32">
-          <StepBubbleFlow steps={content.process.steps} />
+          {content?.process?.steps && <StepBubbleFlow steps={content.process.steps} />}
         </div>
 
         {/* PART 02 - CONTACT INFO */}
@@ -131,15 +131,15 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
           <div className="flex flex-col lg:pl-12 lg:border-l border-brand-orange ltr:lg:order-last rtl:lg:order-first">
             <div className="contact-info-heading-right mb-10">
               <h3 className="text-3xl lg:text-4xl font-black text-brand-black mb-4 tracking-tight">
-                {content.contactInfo.rightHeading}
+                {content?.contactInfo?.rightHeading}
               </h3>
               <p className="text-lg lg:text-xl text-gray-600 font-medium">
-                {content.contactInfo.rightSubheading}
+                {content?.contactInfo?.rightSubheading}
               </p>
             </div>
             
             <div className="flex flex-col gap-6 lg:gap-8">
-              {content.contactInfo.details.map((detail, idx) => (
+              {content?.contactInfo?.details?.map((detail, idx) => (
                 <a 
                   key={idx}
                   href={detail.url}
@@ -175,15 +175,15 @@ export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {
           <div className="flex flex-col ltr:lg:order-first rtl:lg:order-last">
             <div className="contact-info-heading-left mb-10">
               <h3 className="text-3xl lg:text-4xl font-black text-brand-black mb-4 tracking-tight">
-                {content.contactInfo.leftHeading}
+                {content?.contactInfo?.leftHeading}
               </h3>
               <p className="text-lg lg:text-xl text-gray-600 font-medium">
-                {content.contactInfo.leftSubheading}
+                {content?.contactInfo?.leftSubheading}
               </p>
             </div>
             
             <div className="grid grid-cols-2 gap-4 sm:gap-6">
-              {content.contactInfo.socials.map((social, idx) => (
+              {content?.contactInfo?.socials?.map((social, idx) => (
                 <a 
                   key={idx} 
                   href={social.url} 

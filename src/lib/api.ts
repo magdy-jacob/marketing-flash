@@ -64,13 +64,20 @@ export async function getPageSeo(slug: string, locale: Locale): Promise<{ seo_ti
 
 export async function getPageSections(slug: string, locale: Locale): Promise<Record<string, any>> {
   const supabase = await createClient();
+  const pageId = await getPageId(slug, supabase);
+  
+  if (!pageId) {
+    console.error(`Failed to find page id for slug: ${slug}`);
+    return {};
+  }
+
   const { data, error } = await supabase
     .from("sections")
     .select(`
       section_key,
       section_translations (content)
     `)
-    .eq("page_id", (await getPageId(slug, supabase)))
+    .eq("page_id", pageId)
     .eq("is_visible", true)
     .order("sort_order")
     // Filter translations to the specific locale

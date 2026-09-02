@@ -68,8 +68,8 @@ export const CtaSection = ({ content, href }: CtaSectionProps) => {
         <div className="w-full flex flex-col items-center justify-center text-center py-32 lg:py-48">
           
           <h2 className="cta-headline flex flex-col text-[3rem] sm:text-[5rem] lg:text-[7rem] font-black text-brand-white leading-[1.1] tracking-tight mb-12 lg:mb-16">
-            <span>{content.headlineLine1}</span>
-            <span>{content.headlineLine2}</span>
+            <span>{content?.headlineLine1}</span>
+            <span>{content?.headlineLine2}</span>
           </h2>
           <MagneticButton className="cta-btn inline-block cursor-none">
             <Link 
@@ -79,7 +79,7 @@ export const CtaSection = ({ content, href }: CtaSectionProps) => {
               className="group flex items-center justify-center gap-4 bg-brand-black-section text-brand-white px-10 py-4 lg:py-5 rounded-sm hover:bg-brand-black-blue transition-colors duration-300 cursor-none"
             >
               <button className="text-base lg:text-lg font-bold tracking-wide">
-                {content.buttonText}
+                {content?.buttonText}
               </button>
             </Link>
           </MagneticButton>

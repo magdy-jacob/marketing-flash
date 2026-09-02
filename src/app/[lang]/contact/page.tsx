@@ -55,13 +55,15 @@ export default async function ContactPage({
       <Navbar content={navContent} currentLang={lang} ctaLink={sections.hero.ctaPrimaryLink} />
       
       <ContactHeroSection content={sections.hero} />
-      <ContactInfoSection content={sections.contactInfo} />
+      <ContactInfoSection content={{ process: sections.process, contactInfo: sections.contactInfo }} />
       <BeforeWeTalkSection content={sections.beforeWeTalk} />
       <ProjectInquirySection content={sections.inquiry} lang={lang} whatsappLink={whatsappLink} />
        <FaqSection content={faqContent} lang={lang} />
       <ClosingMessageSection content={sections.closingMessage} />
       
-      <CtaSection content={sections.cta} href={sections.hero.ctaPrimaryLink} />
+      {sections.cta && (
+        <CtaSection content={sections.cta} href={sections.hero?.ctaPrimaryLink} />
+      )}
       
       <Footer content={footerContent} lang={lang} />
     </main>

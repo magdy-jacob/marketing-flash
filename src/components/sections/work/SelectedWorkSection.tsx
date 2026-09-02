@@ -93,7 +93,7 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
 
             return (
               <div 
-                key={project.number} 
+                key={project.slug || index} 
                 className={`project-row flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 lg:gap-20`}
               >
                 
@@ -110,13 +110,19 @@ export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {
                       data-cursor="project"
                     >
                       <div className="absolute inset-0 bg-brand-black/10 group-hover:bg-brand-black/30 transition-colors duration-500 z-10" />
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                        sizes="(max-width: 1024px) 100vw, 55vw"
-                      />
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          sizes="(max-width: 1024px) 100vw, 55vw"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-soft-gray flex items-center justify-center">
+                          <span className="text-brand-gray/50 font-medium">No image available</span>
+                        </div>
+                      )}
                       
                       {/* Image Overlay CTA Pill */}
                       <div className="absolute bottom-6 ltr:right-6 rtl:left-6 z-20 flex items-center gap-2 bg-brand-white text-brand-black px-5 py-2.5 md:py-3 rounded-full font-bold text-sm md:text-base shadow-xl transition-all duration-500 ease-out lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
