@@ -1,23 +1,28 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Search, Globe, AlignLeft, Eye, GripVertical, Save, Trash } from "lucide-react";
-import { Button, Input, Card, AccordionItem } from "@/components/admin/ui";
+import { Search, Globe, GripVertical, Save, Loader2 } from "lucide-react";
+import { Button, Input, AccordionItem } from "@/components/admin/ui";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { getAdminPagesWithSections, updateSectionVisibility, updateSectionOrder, AdminPage, AdminSection } from "@/app/admin/actions/content";
+import { getAdminPagesWithSections, updateSectionOrder, bulkUpdateSectionTranslations, AdminPage, AdminSection } from "@/app/admin/actions/content";
 import { ContentEditor } from "@/components/admin/content/ContentEditor";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export default function ContentPage() {
+export default function ContentPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = React.use(params);
   const [pages, setPages] = useState<AdminPage[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedSection, setSelectedSection] = useState<{pageSlug: string, section: AdminSection} | null>(null);
   const [search, setSearch] = useState("");
   
+  // Pending changes state mapping sectionId -> { ar, en }
+  const [pendingChanges, setPendingChanges] = useState<Record<string, { ar: any, en: any }>>({});
+  const [isSavingAll, setIsSavingAll] = useState(false);
+
   // Drag and drop state
   const [draggedSection, setDraggedSection] = useState<{pageId: string, sectionId: string} | null>(null);
   const [dragOverSection, setDragOverSection] = useState<{pageId: string, sectionId: string} | null>(null);
@@ -32,9 +37,9 @@ export default function ContentPage() {
         
         // Update selected section if it was open
         if (selectedSection) {
-          const updatedPage = response.data.find(p => p.slug === selectedSection.pageSlug);
+          const updatedPage = response.data.find((p: any) => p.slug === selectedSection.pageSlug);
           if (updatedPage) {
-            const updatedSection = updatedPage.sections.find(s => s.id === selectedSection.section.id);
+            const updatedSection = updatedPage.sections.find((s: any) => s.id === selectedSection.section.id);
             if (updatedSection) {
               setSelectedSection({ pageSlug: updatedPage.slug, section: updatedSection });
             }
@@ -51,20 +56,30 @@ export default function ContentPage() {
     fetchPages();
   }, []);
 
-  const handleToggleVisibility = async (e: React.MouseEvent, section: AdminSection) => {
-    e.stopPropagation();
+  const handleSaveAll = async () => {
+    setIsSavingAll(true);
     try {
-      const res = await updateSectionVisibility(section.id, !section.is_visible);
-      if (res.success) {
-        setPages(pages.map(p => ({
-          ...p,
-          sections: p.sections.map(s => s.id === section.id ? { ...s, is_visible: !section.is_visible } : s)
-        })));
+      const updates: { sectionId: string, locale: "ar" | "en", content: any }[] = [];
+      
+      for (const [sectionId, changes] of Object.entries(pendingChanges)) {
+        if (changes.ar) updates.push({ sectionId, locale: "ar", content: changes.ar });
+        if (changes.en) updates.push({ sectionId, locale: "en", content: changes.en });
+      }
+      
+      if (updates.length > 0) {
+        const res = await bulkUpdateSectionTranslations(updates);
+        if (res.success) {
+          setPendingChanges({});
+          alert("All changes saved successfully!");
+          fetchPages();
+        }
       } else {
-        alert(res.error);
+        alert("No changes to save.");
       }
     } catch (err: any) {
-      alert(err.message);
+      alert("Failed to save changes: " + err.message);
+    } finally {
+      setIsSavingAll(false);
     }
   };
 
@@ -73,7 +88,6 @@ export default function ContentPage() {
     if (search) return; // Disable reordering while searching
     setDraggedSection({ pageId, sectionId });
     e.dataTransfer.effectAllowed = 'move';
-    // Small delay to prevent the dragged item from disappearing immediately
     setTimeout(() => {
       if (e.target instanceof HTMLElement) {
         e.target.classList.add('opacity-50');
@@ -109,10 +123,10 @@ export default function ContentPage() {
 
     setIsSavingOrder(true);
 
-    const pageIndex = pages.findIndex(p => p.id === pageId);
+    const pageIndex = pages.findIndex((p: any) => p.id === pageId);
     const page = pages[pageIndex];
-    const sourceIndex = page.sections.findIndex(s => s.id === sourceId);
-    const targetIndex = page.sections.findIndex(s => s.id === targetSectionId);
+    const sourceIndex = page.sections.findIndex((s: any) => s.id === sourceId);
+    const targetIndex = page.sections.findIndex((s: any) => s.id === targetSectionId);
     
     const newSections = [...page.sections];
     const [movedItem] = newSections.splice(sourceIndex, 1);
@@ -127,7 +141,7 @@ export default function ContentPage() {
 
     try {
        const res = await updateSectionOrder(updatedSections.map(s => ({ id: s.id, sort_order: s.sort_order })));
-       if (!res.success) throw new Error(res.error);
+       if (!res.success) throw new Error(res.error || "Unknown error");
     } catch (err: any) {
        alert("Failed to save order: " + err.message);
        fetchPages(); // Rollback on failure
@@ -136,38 +150,47 @@ export default function ContentPage() {
     }
   };
 
-  // Search filtering
-  const filteredPages = pages.map(page => {
+  const filteredPages = pages.filter((p: any) => p.slug === slug).map((page: any) => {
     const s = search.toLowerCase();
-    const pageMatches = page.slug.toLowerCase().includes(s);
     
-    const filteredSections = page.sections.filter(sec => {
+    const filteredSections = page.sections.filter((sec: any) => {
        if (!s) return true;
-       if (pageMatches) return true;
-       if (sec.section_key.toLowerCase().includes(s)) return true;
-       if (sec.section_type.toLowerCase().includes(s)) return true;
+       if (sec.key.toLowerCase().includes(s)) return true;
        
        // Deep search in translations
-       const arStr = JSON.stringify(sec.section_translations?.find(t => t.locale==='ar')?.content || "").toLowerCase();
-       const enStr = JSON.stringify(sec.section_translations?.find(t => t.locale==='en')?.content || "").toLowerCase();
+       const arStr = JSON.stringify(sec.section_translations?.find((t: any) => t.locale==='ar')?.content || "").toLowerCase();
+       const enStr = JSON.stringify(sec.section_translations?.find((t: any) => t.locale==='en')?.content || "").toLowerCase();
        if (arStr.includes(s) || enStr.includes(s)) return true;
        
        return false;
     });
     
     return { ...page, sections: filteredSections };
-  }).filter(page => page.sections.length > 0);
+  }).filter((page: any) => page.sections.length > 0);
+
+  const pendingCount = Object.keys(pendingChanges).length;
 
   return (
-    <div className="space-y-6 relative h-full">
+    <div className="space-y-6 relative h-full pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-black font-bricolage text-brand-white mb-2">Content</h1>
-          <p className="text-brand-gray">Manage website pages and sections.</p>
+          <h1 className="text-3xl font-black font-bricolage text-brand-white mb-2 capitalize">{slug} Page</h1>
+          <p className="text-brand-gray">Manage {slug} page sections.</p>
         </div>
-        <Button onClick={fetchPages} variant="outline" size="sm" disabled={isSavingOrder}>
-          {isSavingOrder ? "Saving Order..." : "Refresh Data"}
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button onClick={fetchPages} variant="outline" size="sm" disabled={isSavingOrder || isSavingAll}>
+            Refresh Data
+          </Button>
+          <Button 
+            onClick={handleSaveAll} 
+            size="sm" 
+            disabled={pendingCount === 0 || isSavingAll}
+            className="gap-2 bg-brand-orange hover:bg-brand-orange/90 text-white"
+          >
+            {isSavingAll ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            Save All Changes {pendingCount > 0 && `(${pendingCount})`}
+          </Button>
+        </div>
       </div>
 
       <div className="w-full">
@@ -175,7 +198,7 @@ export default function ContentPage() {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-gray/50" />
             <Input 
-              placeholder="Search sections by name, type, or content..." 
+              placeholder="Search sections by name or content..." 
               className="pl-9 bg-brand-black-pure/50" 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -197,7 +220,7 @@ export default function ContentPage() {
               <p className="text-brand-white font-medium">No sections match your search.</p>
               <p className="text-brand-gray text-sm mt-1">Try a different term or clear the search.</p>
             </div>
-          ) : filteredPages.map((page) => (
+          ) : filteredPages.map((page: any) => (
             <div key={page.id} className="space-y-3">
               <h2 className="text-lg font-bold text-brand-white capitalize flex items-center gap-2 border-b border-brand-gray/10 pb-2">
                 <Globe className="w-4 h-4 text-brand-gray" />
@@ -205,9 +228,10 @@ export default function ContentPage() {
               </h2>
               
               <div className="space-y-2">
-                {page.sections.map((section) => {
+                {page.sections.map((section: any) => {
                   const isOpen = selectedSection?.section.id === section.id;
                   const isDragOver = dragOverSection?.sectionId === section.id;
+                  const hasPendingChanges = !!pendingChanges[section.id];
                   
                   return (
                     <div 
@@ -235,16 +259,12 @@ export default function ContentPage() {
                               >
                                 <GripVertical className="h-4 w-4 text-brand-gray/50" />
                               </div>
-                              <span className="text-sm font-semibold">{section.section_key}</span>
-                              <span className="text-[10px] uppercase text-brand-gray/50 px-2 py-0.5 rounded bg-brand-black-pure border border-brand-gray/10">
-                                {section.section_type}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <Eye 
-                                onClick={(e) => handleToggleVisibility(e, section)}
-                                className={cn("h-4 w-4 transition-colors hover:scale-110", section.is_visible ? "text-green-500" : "text-brand-gray/30 hover:text-green-500")} 
-                              />
+                              <span className="text-sm font-semibold">{section.key}</span>
+                              {hasPendingChanges && (
+                                <span className="text-[10px] uppercase text-brand-orange px-2 py-0.5 rounded bg-brand-orange/10 border border-brand-orange/20">
+                                  Unsaved
+                                </span>
+                              )}
                             </div>
                           </div>
                         }
@@ -254,7 +274,8 @@ export default function ContentPage() {
                           else setSelectedSection({ pageSlug: page.slug, section });
                         }}
                         className={cn(
-                          isOpen ? "border-brand-orange/30 bg-brand-black-pure/50" : ""
+                          isOpen ? "border-brand-orange/30 bg-brand-black-pure/50" : "",
+                          hasPendingChanges && !isOpen ? "border-brand-orange/50" : ""
                         )}
                       >
                         {isOpen && (
@@ -262,8 +283,14 @@ export default function ContentPage() {
                             <ContentEditor 
                               section={section} 
                               pageSlug={page.slug} 
-                              onSaved={fetchPages}
-                              onCancel={() => setSelectedSection(null)}
+                              pendingArContent={pendingChanges[section.id]?.ar}
+                              pendingEnContent={pendingChanges[section.id]?.en}
+                              onChange={(ar, en) => {
+                                setPendingChanges(prev => ({
+                                  ...prev,
+                                  [section.id]: { ar, en }
+                                }));
+                              }}
                             />
                           </div>
                         )}
@@ -276,6 +303,21 @@ export default function ContentPage() {
           ))}
         </div>
       </div>
+      
+      {/* Floating Save All Button at the bottom of the screen */}
+      {pendingCount > 0 && (
+        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5">
+          <Button 
+            size="lg" 
+            onClick={handleSaveAll} 
+            disabled={isSavingAll}
+            className="gap-2 bg-brand-orange hover:bg-brand-orange/90 text-white shadow-xl shadow-brand-orange/20 border border-white/10"
+          >
+            {isSavingAll ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
+            Save {pendingCount} Pending Changes
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

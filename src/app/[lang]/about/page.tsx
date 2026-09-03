@@ -18,9 +18,7 @@ const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection")
 
 import { getMetadata } from "@/lib/seo";
 
-import { aboutContent } from "@/data/about";
-import { navigationContent } from "@/data/navigation";
-import { footerContent } from "@/data/footer";
+import { getPageFromDB, getGlobalSettings } from "@/i18n/getContent";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
@@ -45,9 +43,11 @@ export default async function AboutPage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   
-  const navContent = navigationContent[lang];
-  const footerContentData = footerContent[lang];
-  const sections = aboutContent[lang];
+  const sections = await getPageFromDB("about", lang);
+  const settings = await getGlobalSettings(lang);
+
+  const navContent = settings.navigation;
+  const footerContentData = settings.footer;
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">

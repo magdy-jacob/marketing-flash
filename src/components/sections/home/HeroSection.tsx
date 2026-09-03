@@ -85,10 +85,6 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           
           {/* Top Start Text Box (Logical) */}
           <div className="hero-top-box lg:absolute lg:top-0 lg:start-0 lg:-translate-y-1/2 bg-brand-white z-10 lg:pe-12 lg:ps-4 py-4 mb-6 lg:mb-0">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-12 h-[2px] bg-brand-orange" />
-              <span className="text-sm font-bold text-brand-orange uppercase tracking-widest">{content.tag}</span>
-            </div>
             <h1 className="text-4xl md:text-5xl lg:text-5xl xl:text-7xl font-extrabold text-brand-black leading-tight">
               {content.titleTop}
             </h1>

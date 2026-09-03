@@ -1,36 +1,93 @@
-import { homeContent as homeAr } from "@/data/home";
-import { homeContent as homeEn } from "@/data/en/home";
-import { navigationContent as navAr } from "@/data/navigation";
-import { navigationContent as navEn } from "@/data/en/navigation";
-import { footerContent as footerAr } from "@/data/footer";
-import { footerContent as footerEn } from "@/data/en/footer";
-import { aboutContent as aboutAr } from "@/data/about";
-import { aboutContent as aboutEn } from "@/data/en/about";
-import { contactContent as contactAr } from "@/data/contact";
-import { contactContent as contactEn } from "@/data/en/contact";
-import { workContent as workAr } from "@/data/work";
-import { workContent as workEn } from "@/data/en/work";
+import { createClient } from "@/lib/supabase/server";
 import { Locale } from "@/data/types";
+import { notFound } from "next/navigation";
 
-const dictionaries = {
-  ar: {
-    home: homeAr,
-    navigation: navAr,
-    footer: footerAr,
-    about: aboutAr,
-    contact: contactAr,
-    work: workAr,
-  },
-  en: {
-    home: homeEn,
-    navigation: navEn,
-    footer: footerEn,
-    about: aboutEn,
-    contact: contactEn,
-    work: workEn,
-  },
+// Optional: Fallback to local data if DB fetch fails (good for dev if DB is unseeded)
+import { homeContent } from "@/data/home";
+import { aboutContent } from "@/data/about";
+import { contactContent } from "@/data/contact";
+import { workContent } from "@/data/work";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
+import { siteConfig } from "@/data/siteConfig";
+
+const localFallbacks = {
+  home: homeContent,
+  about: aboutContent,
+  contact: contactContent,
+  work: workContent,
 };
 
-export function getPageContent(page: "home" | "navigation" | "footer" | "about" | "contact" | "work", lang: Locale) {
-  return dictionaries[lang][page];
+export async function getPageFromDB(slug: "home" | "about" | "contact" | "work", lang: Locale) {
+  try {
+    const supabase = await createClient();
+    
+    const { data: sections, error } = await supabase
+      .from("sections")
+      .select(`
+        key,
+        sort_order,
+        section_translations (
+          content
+        )
+      `)
+      .eq("page_slug", slug)
+      .eq("section_translations.locale", lang)
+      .order("sort_order", { ascending: true });
+      
+    if (error || !sections || sections.length === 0) {
+      if (error) console.error(`[Supabase] Error fetching page ${slug}:`, error);
+      console.warn(`[Supabase] Falling back to local data for page: ${slug}`);
+      return localFallbacks[slug][lang];
+    }
+    
+    const pageData: any = {};
+    for (const sec of sections as any[]) {
+      // Because we filtered section_translations by locale, it will either be an array of length 1 or 0
+      if (sec.section_translations && sec.section_translations.length > 0) {
+        pageData[sec.key] = sec.section_translations[0].content;
+      }
+    }
+    
+    return pageData;
+  } catch (error) {
+    console.error(`Error fetching page ${slug}:`, error);
+    return localFallbacks[slug][lang];
+  }
+}
+
+export async function getGlobalSettings(lang: Locale) {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("site_settings").select("*");
+    
+    if (error || !data || data.length === 0) {
+      if (error) console.error(`[Supabase] Error fetching settings:`, error);
+      console.warn(`[Supabase] Falling back to local global settings`);
+      return {
+        navigation: navigationContent[lang],
+        footer: footerContent[lang],
+        contact: siteConfig.contact,
+        socials: siteConfig.socials
+      };
+    }
+    
+    const settings: any = {};
+    (data as any[]).forEach(row => { settings[row.key] = row.value; });
+    
+    return {
+      navigation: settings[`navigation_${lang}`],
+      footer: settings[`footer_${lang}`],
+      contact: settings.contact,
+      socials: settings.socials
+    };
+  } catch (error) {
+    console.error(`Error fetching settings:`, error);
+    return {
+      navigation: navigationContent[lang],
+      footer: footerContent[lang],
+      contact: siteConfig.contact,
+      socials: siteConfig.socials
+    };
+  }
 }

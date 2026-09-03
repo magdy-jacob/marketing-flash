@@ -17,10 +17,7 @@ import { Locale } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
-import { homeContent } from "@/data/home";
-import { navigationContent } from "@/data/navigation";
-import { footerContent } from "@/data/footer";
-import { workContent } from "@/data/work";
+import { getPageFromDB, getGlobalSettings } from "@/i18n/getContent";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
@@ -49,14 +46,21 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     notFound();
   }
 
-  const sections = homeContent[lang];
-  const navContent = navigationContent[lang];
-  const footerContentData = footerContent[lang];
+  const sections = await getPageFromDB("home", lang);
+  const workPage = await getPageFromDB("work", lang);
+  const settings = await getGlobalSettings(lang);
+
+  if (!sections || !settings) {
+    notFound();
+  }
+
+  const navContent = settings.navigation;
+  const footerContentData = settings.footer;
   
   const servicesContent = sections.services;
   
-  // For the Home page's selected work, use the local data from workContent
-  const workContentData = workContent[lang].selectedWork;
+  // For the Home page's selected work, use the data from the work page
+  const workContentData = workPage?.selectedWork;
   
   const teamContent = sections.team;
 

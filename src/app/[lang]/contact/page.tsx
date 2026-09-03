@@ -13,10 +13,7 @@ const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection")
 
 import { getMetadata } from "@/lib/seo";
 
-import { contactContent } from "@/data/contact";
-import { navigationContent } from "@/data/navigation";
-import { footerContent } from "@/data/footer";
-import { siteConfig } from "@/data/siteConfig";
+import { getPageFromDB, getGlobalSettings } from "@/i18n/getContent";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
@@ -41,11 +38,13 @@ export default async function ContactPage({
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   
-  const sections = contactContent[lang];
-  const navContent = navigationContent[lang];
-  const footerContentData = footerContent[lang];
+  const sections = await getPageFromDB("contact", lang);
+  const settings = await getGlobalSettings(lang);
+
+  const navContent = settings.navigation;
+  const footerContentData = settings.footer;
   
-  const whatsappLink = siteConfig.contact.whatsapp;
+  const whatsappLink = settings.contact.whatsapp;
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">

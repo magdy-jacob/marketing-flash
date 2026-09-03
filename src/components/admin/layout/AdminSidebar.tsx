@@ -29,10 +29,15 @@ const NAVIGATION = [
   { group: "OVERVIEW", items: [
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard }
   ]},
+  { group: "PAGES", items: [
+    { name: "Home", href: "/admin/pages/home", icon: FileText },
+    { name: "About", href: "/admin/pages/about", icon: FileText },
+    { name: "Work", href: "/admin/pages/work", icon: FileText },
+    { name: "Contact", href: "/admin/pages/contact", icon: FileText }
+  ]},
   { group: "CONTENT", items: [
     { name: "Projects", href: "/admin/projects", icon: FolderKanban },
-    { name: "Team", href: "/admin/team", icon: Users },
-    { name: "Content", href: "/admin/content", icon: FileText }
+    { name: "Team", href: "/admin/team", icon: Users }
   ]},
   { group: "BUSINESS", items: [
     { name: "Leads", href: "/admin/leads", icon: Mail }

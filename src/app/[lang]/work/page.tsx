@@ -13,21 +13,18 @@ const WorkStatementSection = dynamic(() => import("@/components/sections/work/Wo
 
 import { getMetadata } from "@/lib/seo";
 
-import { workContent } from "@/data/work";
-import { homeContent } from "@/data/home";
-import { navigationContent } from "@/data/navigation";
-import { footerContent } from "@/data/footer";
+import { getPageFromDB, getGlobalSettings } from "@/i18n/getContent";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
   
-  const sections = workContent[lang];
+
   const defaultTitle = lang === "ar" ? "أعمالنا | Marketing Flash" : "Our Work | Marketing Flash";
     
   return getMetadata({
     title: defaultTitle,
-    description: sections.hero?.description || "",
+    description: "أعمالنا | Our Work",
     locale: lang,
     path: "/work",
   });
@@ -36,11 +33,12 @@ export const generateMetadata = async ({ params }: { params: Promise<{ lang: Loc
 export default async function Work({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  
-  const sections = workContent[lang];
-  const homeSections = homeContent[lang];
-  const navContent = navigationContent[lang];
-  const footerContentData = footerContent[lang];
+  const sections = await getPageFromDB("work", lang);
+  const homeSections = await getPageFromDB("home", lang);
+  const settings = await getGlobalSettings(lang);
+
+  const navContent = settings.navigation;
+  const footerContentData = settings.footer;
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
