@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { WorkContent } from "@/data/types";
+import { WorkContentData } from "@/data/types";
 
 interface WorkBrandSystemSectionProps {
-  content: WorkContent["brandSystem"];
+  content: WorkContentData["brandSystem"];
 }
 
 export const WorkBrandSystemSection = ({ content }: WorkBrandSystemSectionProps) => {
@@ -158,7 +158,7 @@ export const WorkBrandSystemSection = ({ content }: WorkBrandSystemSectionProps)
 };
 
 // Helper component for Desktop Node Card
-const DesktopNodeCard = ({ node }: { node: WorkContent["brandSystem"]["nodes"][0] }) => (
+const DesktopNodeCard = ({ node }: { node: WorkContentData["brandSystem"]["nodes"][0] }) => (
   <div className="w-56 h-56 rounded-full bg-white border border-brand-black/10 flex flex-col items-center justify-center text-center p-6 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-brand-orange/30 group-hover:shadow-lg group-hover:shadow-brand-orange/5 relative">
     <div className="absolute inset-0 rounded-full border-2 border-transparent group-hover:border-brand-orange/20 transition-colors duration-300 pointer-events-none" />
     <span className="text-4xl font-black text-brand-gray/40 mb-2 select-none tracking-tighter transition-colors duration-300 group-hover:text-brand-orange/20" dir="ltr">

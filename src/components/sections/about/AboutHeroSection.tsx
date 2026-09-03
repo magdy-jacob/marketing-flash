@@ -5,13 +5,13 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { AboutContent } from "@/data/types";
+import { AboutContentData } from "@/data/types";
 import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useParams } from "next/navigation";
 
 interface AboutHeroSectionProps {
-  content: AboutContent["hero"];
+  content: AboutContentData["hero"];
 }
 
 export const AboutHeroSection = ({ content }: AboutHeroSectionProps) => {

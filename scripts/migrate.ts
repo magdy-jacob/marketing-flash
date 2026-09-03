@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { workContent as enWorkContent } from "../src/data/en/work";
-import { workContent as arWorkContent } from "../src/data/ar/work";
+import { workContent as arWorkContent } from "../src/data/work";
 import dotenv from "dotenv";
 
 dotenv.config({ path: ".env.local" });

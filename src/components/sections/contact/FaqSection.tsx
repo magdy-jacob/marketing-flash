@@ -3,12 +3,12 @@
 import { useState, useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
-import { ContactContent } from "@/data/types";
+import { ContactContentData } from "@/data/types";
 import { useGsap } from "@/hooks/useGsap";
 import { Plus, Minus } from "lucide-react";
 
 interface FaqSectionProps {
-  content: ContactContent["faq"];
+  content: ContactContentData["faq"];
   lang: "ar" | "en";
 }
 

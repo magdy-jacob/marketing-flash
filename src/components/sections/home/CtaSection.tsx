@@ -7,7 +7,7 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface CtaSectionProps {

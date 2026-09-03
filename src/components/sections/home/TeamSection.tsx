@@ -6,10 +6,10 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 
 interface TeamSectionProps {
-  content: HomeContent["team"];
+  content: HomeContentData["team"];
 }
 
 export const TeamSection = ({ content }: TeamSectionProps) => {

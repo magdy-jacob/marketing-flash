@@ -4,11 +4,11 @@ import { useRef } from "react";
 import Link from "next/link";
 import { Container } from "./Container";
 import { useGsap } from "@/hooks/useGsap";
-import { FooterContent } from "@/data/types";
+import { FooterContentData } from "@/data/types";
 import { Logo } from "@/components/ui/Logo";
 
 interface FooterProps {
-  content: FooterContent;
+  content: FooterContentData;
   lang: "ar" | "en";
 }
 

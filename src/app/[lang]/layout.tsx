@@ -15,11 +15,11 @@ const bricolage = Bricolage_Grotesque({
 
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getSiteSettings } from "@/lib/api";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com"),
@@ -33,6 +33,8 @@ export function generateStaticParams() {
   return [{ lang: "ar" }, { lang: "en" }];
 }
 
+import { notFound } from "next/navigation";
+
 export default async function RootLayout({
   children,
   params,
@@ -42,10 +44,15 @@ export default async function RootLayout({
 }>) {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
+
+  if (lang !== "ar" && lang !== "en") {
+    notFound();
+  }
+
   const dir = lang === "ar" ? "rtl" : "ltr";
   
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
-  const socials = await getSiteSettings<Record<string, string>>("socials");
+  const socials = siteConfig.socials;
 
   const orgSchema = {
     "@context": "https://schema.org",

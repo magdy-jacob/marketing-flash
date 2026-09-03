@@ -5,12 +5,12 @@ import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 import { useParams } from "next/navigation";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface IntroSectionProps {
-  content: HomeContent["intro"];
+  content: HomeContentData["intro"];
 }
 
 export const IntroSection = ({ content }: IntroSectionProps) => {

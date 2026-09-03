@@ -3,11 +3,11 @@
 import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
-import { ContactContent } from "@/data/types";
+import { ContactContentData } from "@/data/types";
 import { useGsap } from "@/hooks/useGsap";
 
 interface ClosingMessageSectionProps {
-  content: ContactContent["closingMessage"];
+  content: ContactContentData["closingMessage"];
 }
 
 export const ClosingMessageSection = ({ content }: ClosingMessageSectionProps) => {

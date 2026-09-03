@@ -6,12 +6,12 @@ import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { ContactContent } from "@/data/types";
+import { ContactContentData } from "@/data/types";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useParams } from "next/navigation";
 
 interface ContactHeroSectionProps {
-  content: ContactContent["hero"];
+  content: ContactContentData["hero"];
 }
 
 export const ContactHeroSection = ({ content }: ContactHeroSectionProps) => {

@@ -5,12 +5,12 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
 import { Lightbulb, PenTool, FileEdit, Palette, Video, TrendingUp } from "lucide-react";
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 
 const ICONS = [Lightbulb, PenTool, FileEdit, Palette, Video, TrendingUp];
 
 interface ServicesSectionProps {
-  content: HomeContent["services"];
+  content: HomeContentData["services"];
 }
 
 export const ServicesSection = ({ content }: ServicesSectionProps) => {

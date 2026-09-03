@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { AboutContent } from "@/data/types";
+import { AboutContentData } from "@/data/types";
 
 interface AboutBeliefsDarkSectionProps {
-  content: AboutContent["beliefsDark"];
+  content: AboutContentData["beliefsDark"];
 }
 
 export const AboutBeliefsDarkSection = ({ content }: AboutBeliefsDarkSectionProps) => {

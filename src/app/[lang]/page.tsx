@@ -13,21 +13,29 @@ const TeamSection = dynamic(() => import("@/components/sections/home/TeamSection
 const AboutResultsSection = dynamic(() => import("@/components/sections/about/AboutResultsSection").then(mod => mod.AboutResultsSection));
 const FinalStatementSection = dynamic(() => import("@/components/sections/home/FinalStatementSection").then(mod => mod.FinalStatementSection));
 const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection").then(mod => mod.CtaSection));
-import { getPageSections, getActiveServices, getPublishedProjects, getActiveTeamMembers, getPageSeo, getNavigation, getFooter } from "@/lib/api";
 import { Locale } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
+import { notFound } from "next/navigation";
+
+import { homeContent } from "@/data/home";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
+import { workContent } from "@/data/work";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const seo = await getPageSeo("home", lang);
   
-  // Minimal technical fallback if DB is empty
-  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
+  if (lang !== "ar" && lang !== "en") {
+    return {};
+  }
+
+  // Use static title based on locale since we are removing DB dependency
+  const defaultTitle = lang === "ar" ? "ماركتنج فلاش | Marketing Flash" : "Marketing Flash";
   
   return getMetadata({
-    title: seo.seo_title || defaultTitle,
-    description: seo.seo_description || "",
+    title: defaultTitle,
+    description: "",
     locale: lang,
     path: "/",
   });
@@ -37,35 +45,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   
-  const sections = await getPageSections("home", lang);
-  const navContent = await getNavigation(lang);
-  const footerContent = await getFooter(lang);
-  
-  // Reconstruct relational data
-  const services = await getActiveServices(lang);
-  const projects = await getPublishedProjects(lang);
-  const team = await getActiveTeamMembers(lang);
+  if (lang !== "ar" && lang !== "en") {
+    notFound();
+  }
 
-  const servicesContent = {
-    ...sections.services,
-    items: services
-  };
+  const sections = homeContent[lang];
+  const navContent = navigationContent[lang];
+  const footerContentData = footerContent[lang];
   
-  // Format projects exactly as the component expects
-  const workContent = {
-    ...sections.work,
-    projects: projects.map(p => ({
-      id: p.slug,
-      title: p.title,
-      category: p.category,
-      image: p.image || p.cover_image_url
-    }))
-  };
+  const servicesContent = sections.services;
   
-  const teamContent = {
-    ...sections.team,
-    members: team
-  };
+  // For the Home page's selected work, use the local data from workContent
+  const workContentData = workContent[lang].selectedWork;
+  
+  const teamContent = sections.team;
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
@@ -76,12 +69,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <StatementSection content={sections.statement} />
       <HowWeThinkSection content={sections.howWeThink} />
       <ServicesSection content={servicesContent} />
-      <SelectedWorkSection content={workContent} />
+      <SelectedWorkSection content={workContentData} />
       <TeamSection content={teamContent} />
       <AboutResultsSection content={sections.stats} />
       <FinalStatementSection content={sections.finalStatement} />
       <CtaSection content={sections.cta} />
-      <Footer content={footerContent} lang={lang} />
+      <Footer content={footerContentData} lang={lang} />
     </main>
   );
 }

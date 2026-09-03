@@ -3,6 +3,7 @@ import { Users, FileText, LayoutDashboard, Mail, ArrowUpRight, Minus } from "luc
 import { Card, CardHeader, CardTitle, CardContent, DataTable } from "@/components/admin/ui";
 import { StatCard } from "@/components/admin/ui/StatCard";
 import { OverviewChart } from "./OverviewChart";
+import { TopPagesTable } from "./TopPagesTable";
 import { createClient } from "@/lib/supabase/server";
 import {
   fetchKPIs,
@@ -155,26 +156,7 @@ export default async function AdminDashboardPage() {
           <CardTitle>Top Pages — Last 30 Days</CardTitle>
         </CardHeader>
         <div className="p-0">
-          <DataTable
-            className="border-0 rounded-none border-t border-brand-gray/10"
-            data={topPages.map((p) => ({
-              ...p,
-              trend: "+",
-            }))}
-            columns={[
-              { header: "Path", accessorKey: "path" },
-              { header: "Views", accessorKey: "views", className: "text-right" },
-              {
-                header: "Trend",
-                className: "text-right",
-                cell: () => (
-                  <div className="flex items-center justify-end gap-1">
-                    <ArrowUpRight className="h-3 w-3 text-green-400" />
-                  </div>
-                ),
-              },
-            ]}
-          />
+          <TopPagesTable data={topPages} />
         </div>
       </Card>
 

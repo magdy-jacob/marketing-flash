@@ -3,13 +3,13 @@
 import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
-import { ContactContent } from "@/data/types";
+import { ContactContentData } from "@/data/types";
 import { StepBubbleFlow } from "@/components/ui/StepBubbleFlow";
 import { useGsap } from "@/hooks/useGsap";
 import { trackContact, trackWhatsAppClick } from "@/lib/analytics";
 
 interface ContactInfoSectionProps {
-  content: Pick<ContactContent, "process" | "contactInfo">;
+  content: Pick<ContactContentData, "process" | "contactInfo">;
 }
 
 export const ContactInfoSection = ({ content }: ContactInfoSectionProps) => {

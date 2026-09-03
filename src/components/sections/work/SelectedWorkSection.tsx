@@ -6,12 +6,12 @@ import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { WorkContent } from "@/data/types";
+import { WorkContentData } from "@/data/types";
 import { ArrowUpRight } from "lucide-react";
 import { useParams } from "next/navigation";
 
 interface SelectedWorkSectionProps {
-  content: WorkContent["selectedWork"];
+  content: WorkContentData["selectedWork"];
 }
 
 export const SelectedWorkSection = ({ content }: SelectedWorkSectionProps) => {

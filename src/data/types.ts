@@ -1,6 +1,8 @@
 export type Locale = "ar" | "en";
 
-export interface NavigationContent {
+export type NavigationContent = Record<Locale, NavigationContentData>;
+
+export interface NavigationContentData {
   logo: string;
   links: {
     name: string;
@@ -9,7 +11,9 @@ export interface NavigationContent {
   cta: string;
 }
 
-export interface FooterContent {
+export type FooterContent = Record<Locale, FooterContentData>;
+
+export interface FooterContentData {
   logo: string;
   description: string;
   links: {
@@ -19,7 +23,9 @@ export interface FooterContent {
   copyright: string;
 }
 
-export interface HomeContent {
+export type HomeContent = Record<Locale, HomeContentData>;
+
+export interface HomeContentData {
   hero: {
     tag: string;
     titleTop: string;
@@ -105,7 +111,9 @@ export interface HomeContent {
   };
 }
 
-export interface AboutContent {
+export type AboutContent = Record<Locale, AboutContentData>;
+
+export interface AboutContentData {
   hero: {
     tag: string;
     headlineLine1: string;
@@ -211,7 +219,9 @@ export interface AboutContent {
   };
 }
 
-export interface ContactContent {
+export type ContactContent = Record<Locale, ContactContentData>;
+
+export interface ContactContentData {
   hero: {
     titleLine1: string;
     titleLine2: string;
@@ -433,7 +443,9 @@ export interface WorkProject {
   testimonials?: Testimonial[];
 }
 
-export interface WorkContent {
+export type WorkContent = Record<Locale, WorkContentData>;
+
+export interface WorkContentData {
   hero: {
     titleLine1: string;
     titleLine2: string;

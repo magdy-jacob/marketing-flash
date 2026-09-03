@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { getPageSections, getPageSeo, getNavigation, getFooter } from "@/lib/api";
 import { Locale } from "@/data/types";
 import { AboutHeroSection } from "@/components/sections/about/AboutHeroSection";
 import dynamic from "next/dynamic";
@@ -19,17 +18,20 @@ const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection")
 
 import { getMetadata } from "@/lib/seo";
 
+import { aboutContent } from "@/data/about";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const seo = await getPageSeo("about", lang);
   
-  // Minimal technical fallback if DB is empty
-  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
+  // Minimal technical fallback since we are removing DB dependency
+  const defaultTitle = lang === "ar" ? "من نحن | Marketing Flash" : "About Us | Marketing Flash";
 
   return getMetadata({
-    title: seo.seo_title || defaultTitle,
-    description: seo.seo_description || "",
+    title: defaultTitle,
+    description: "",
     locale: lang,
     path: "/about",
   });
@@ -42,9 +44,10 @@ export default async function AboutPage({
 }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const navContent = await getNavigation(lang);
-  const footerContent = await getFooter(lang);
-  const sections = await getPageSections("about", lang);
+  
+  const navContent = navigationContent[lang];
+  const footerContentData = footerContent[lang];
+  const sections = aboutContent[lang];
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
@@ -60,7 +63,7 @@ export default async function AboutPage({
       <AboutResultsSection content={sections.results} />
       <AboutMemorySection content={sections.memory} />
       <CtaSection content={sections.cta} />
-      <Footer content={footerContent} lang={lang} />
+      <Footer content={footerContentData} lang={lang} />
     </main>
   );
 }

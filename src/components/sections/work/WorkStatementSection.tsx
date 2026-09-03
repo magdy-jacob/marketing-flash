@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { WorkContent } from "@/data/types";
+import { WorkContentData } from "@/data/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface WorkStatementSectionProps {
-  content: WorkContent["statement"];
+  content: WorkContentData["statement"];
 }
 
 export function WorkStatementSection({ content }: WorkStatementSectionProps) {

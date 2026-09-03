@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { getPageSections, getSiteSettings, getPageSeo, getActiveFaqs, getNavigation, getFooter } from "@/lib/api";
 import { Locale } from "@/data/types";
 import { ContactHeroSection } from "@/components/sections/contact/ContactHeroSection";
 import dynamic from "next/dynamic";
@@ -14,17 +13,21 @@ const CtaSection = dynamic(() => import("@/components/sections/home/CtaSection")
 
 import { getMetadata } from "@/lib/seo";
 
+import { contactContent } from "@/data/contact";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
+import { siteConfig } from "@/data/siteConfig";
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const seo = await getPageSeo("contact", lang);
   
-  // Minimal technical fallback if DB is empty
-  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
+  // Minimal technical fallback since we are removing DB dependency
+  const defaultTitle = lang === "ar" ? "تواصل معنا | Marketing Flash" : "Contact Us | Marketing Flash";
 
   return getMetadata({
-    title: seo.seo_title || defaultTitle,
-    description: seo.seo_description || "",
+    title: defaultTitle,
+    description: "",
     locale: lang,
     path: "/contact",
   });
@@ -37,18 +40,12 @@ export default async function ContactPage({
 }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const sections = await getPageSections("contact", lang);
-  const navContent = await getNavigation(lang);
-  const footerContent = await getFooter(lang);
   
-  // Reconstruct relational data
-  const faqs = await getActiveFaqs(lang);
-  const faqContent = {
-    ...sections.faq,
-    questions: faqs
-  };
-
-  const whatsappLink = await getSiteSettings<{whatsapp: string}>("contact").then((c: any) => c?.whatsapp || "");
+  const sections = contactContent[lang];
+  const navContent = navigationContent[lang];
+  const footerContentData = footerContent[lang];
+  
+  const whatsappLink = siteConfig.contact.whatsapp;
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
@@ -58,14 +55,10 @@ export default async function ContactPage({
       <ContactInfoSection content={{ process: sections.process, contactInfo: sections.contactInfo }} />
       <BeforeWeTalkSection content={sections.beforeWeTalk} />
       <ProjectInquirySection content={sections.inquiry} lang={lang} whatsappLink={whatsappLink} />
-       <FaqSection content={faqContent} lang={lang} />
+      <FaqSection content={sections.faq} lang={lang} />
       <ClosingMessageSection content={sections.closingMessage} />
       
-      {sections.cta && (
-        <CtaSection content={sections.cta} href={sections.hero?.ctaPrimaryLink} />
-      )}
-      
-      <Footer content={footerContent} lang={lang} />
+      <Footer content={footerContentData} lang={lang} />
     </main>
   );
 }

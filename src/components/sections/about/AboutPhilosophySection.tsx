@@ -4,11 +4,11 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { AboutContent } from "@/data/types";
+import { AboutContentData } from "@/data/types";
 import { StepBubbleFlow } from "@/components/ui/StepBubbleFlow";
 
 interface AboutPhilosophySectionProps {
-  content: AboutContent["philosophy"];
+  content: AboutContentData["philosophy"];
 }
 
 export const AboutPhilosophySection = ({ content }: AboutPhilosophySectionProps) => {

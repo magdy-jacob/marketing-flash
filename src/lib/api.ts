@@ -127,7 +127,16 @@ export async function getWorkProject(slug: string, locale: Locale): Promise<Work
     .select(`
       id,
       slug,
+      status,
+      featured,
+      cover_image_url,
+      client_name,
+      project_year,
+      category,
       project_translations (
+        title,
+        description,
+        short_description,
         content
       )
     `)
@@ -141,7 +150,19 @@ export async function getWorkProject(slug: string, locale: Locale): Promise<Work
     return null;
   }
 
-  return result.project_translations[0].content as unknown as WorkProject;
+  const translation = result.project_translations[0];
+  const contentObj = translation.content || {};
+
+  return {
+    ...contentObj,
+    id: result.slug,
+    slug: result.slug,
+    title: translation.title || contentObj.title || result.slug,
+    description: translation.description || translation.short_description || contentObj.description,
+    image: result.cover_image_url || contentObj.image,
+    category: result.category || contentObj.category,
+    client: result.client_name || contentObj.client,
+  } as unknown as WorkProject;
 }
 
 /**
@@ -177,7 +198,15 @@ export async function getPublishedProjects(locale: Locale): Promise<any[]> {
       id,
       slug,
       status,
+      featured,
+      cover_image_url,
+      client_name,
+      project_year,
+      category,
       project_translations (
+        title,
+        description,
+        short_description,
         content
       )
     `)
@@ -186,7 +215,23 @@ export async function getPublishedProjects(locale: Locale): Promise<any[]> {
     .order("sort_order");
 
   if (error || !data) return [];
-  return data.map((d: any) => d.project_translations?.[0]?.content).filter(Boolean);
+  
+  return data.map((d: any) => {
+    const translation = d.project_translations?.[0] || {};
+    const contentObj = translation.content || {};
+    
+    return {
+      ...contentObj,
+      id: d.slug,
+      slug: d.slug,
+      title: translation.title || contentObj.title || d.slug,
+      description: translation.description || translation.short_description || contentObj.description,
+      image: d.cover_image_url || contentObj.image,
+      category: d.category || contentObj.category,
+      client: d.client_name || contentObj.client,
+      featured: d.featured,
+    };
+  }).filter(Boolean);
 }
 
 export async function getActiveServices(locale: Locale): Promise<any[]> {
@@ -196,6 +241,7 @@ export async function getActiveServices(locale: Locale): Promise<any[]> {
     .select(`
       id,
       slug,
+      icon,
       service_translations (
         name,
         description,
@@ -207,7 +253,19 @@ export async function getActiveServices(locale: Locale): Promise<any[]> {
     .order("sort_order");
 
   if (error || !data) return [];
-  return data.map((d: any) => d.service_translations?.[0]?.content).filter(Boolean);
+  
+  return data.map((d: any) => {
+    const translation = d.service_translations?.[0] || {};
+    const contentObj = translation.content || {};
+    
+    return {
+      ...contentObj,
+      id: d.slug,
+      title: translation.name || contentObj.title,
+      description: translation.description || contentObj.description,
+      icon: d.icon || contentObj.icon,
+    };
+  }).filter(Boolean);
 }
 
 export async function getActiveTeamMembers(locale: Locale): Promise<any[]> {
@@ -282,10 +340,23 @@ export async function getContactInfo(): Promise<Record<string, string>> {
 }
 
 export async function getNavigation(locale: Locale): Promise<NavigationContent> {
-  return await getSiteSettings<NavigationContent>(`navigation_${locale}`);
+  try {
+    return await getSiteSettings<NavigationContent>(`navigation_${locale}`);
+  } catch (error) {
+    if (locale !== "ar") {
+      return await getSiteSettings<NavigationContent>("navigation_ar");
+    }
+    throw error;
+  }
 }
 
 export async function getFooter(locale: Locale): Promise<FooterContent> {
-  // Wait, in types.ts FooterContent exists.
-  return await getSiteSettings<FooterContent>(`footer_${locale}`);
+  try {
+    return await getSiteSettings<FooterContent>(`footer_${locale}`);
+  } catch (error) {
+    if (locale !== "ar") {
+      return await getSiteSettings<FooterContent>("footer_ar");
+    }
+    throw error;
+  }
 }

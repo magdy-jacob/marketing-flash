@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { ContactContent } from "@/data/types";
+import { ContactContentData } from "@/data/types";
 
 interface BeforeWeTalkSectionProps {
-  content: ContactContent["beforeWeTalk"];
+  content: ContactContentData["beforeWeTalk"];
 }
 
 export const BeforeWeTalkSection = ({ content }: BeforeWeTalkSectionProps) => {

@@ -5,10 +5,10 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { AboutContent } from "@/data/types";
+import { AboutContentData } from "@/data/types";
 
 interface AboutOurStorySectionProps {
-  content: AboutContent["ourStory"];
+  content: AboutContentData["ourStory"];
 }
 
 export const AboutOurStorySection = ({ content }: AboutOurStorySectionProps) => {

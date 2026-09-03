@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
-import { ContactContent, Locale } from "@/data/types";
+import { ContactContentData, Locale } from "@/data/types";
 import { useGsap } from "@/hooks/useGsap";
 import { useEffect } from "react";
 import { trackFormStart, trackFormStep, trackFormAbandon, trackLead } from "@/lib/analytics";
@@ -11,7 +11,7 @@ import { submitContactForm } from "@/app/actions/contact";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface ProjectInquirySectionProps {
-  content: ContactContent["inquiry"];
+  content: ContactContentData["inquiry"];
   lang: Locale;
   whatsappLink: string;
 }

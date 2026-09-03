@@ -16,18 +16,18 @@ if (!supabaseUrl || !supabaseKey) {
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Import static data
-import { homeContent as arHome } from "../src/data/ar/home";
+import { homeContent as arHome } from "../src/data/home";
 import { homeContent as enHome } from "../src/data/en/home";
-import { aboutContent as arAbout } from "../src/data/ar/about";
+import { aboutContent as arAbout } from "../src/data/about";
 import { aboutContent as enAbout } from "../src/data/en/about";
-import { contactContent as arContact } from "../src/data/ar/contact";
+import { contactContent as arContact } from "../src/data/contact";
 import { contactContent as enContact } from "../src/data/en/contact";
-import { workContent as arWork } from "../src/data/ar/work";
+import { workContent as arWork } from "../src/data/work";
 import { workContent as enWork } from "../src/data/en/work";
 
-import { navigationContent as arNavigation } from "../src/data/ar/navigation";
+import { navigationContent as arNavigation } from "../src/data/navigation";
 import { navigationContent as enNavigation } from "../src/data/en/navigation";
-import { footerContent as arFooter } from "../src/data/ar/footer";
+import { footerContent as arFooter } from "../src/data/footer";
 import { footerContent as enFooter } from "../src/data/en/footer";
 import { siteConfig } from "../src/data/siteConfig";
 
@@ -556,61 +556,21 @@ async function seedAnalytics() {
   }
 }
 
+import { mockLeads } from "../src/data/admin/mock";
+
 async function seedLeads() {
   console.log("Upserting demo leads...");
-  const leads: any[] = [
-    {
-      id: DEMO_LEAD_ID_1,
-      name: "Ahmed Mohammed",
-      email: "ahmed@example.com",
-      phone: "+966500000000",
-      company: "Tech Corp",
-      service: "web-development",
-      budget: "10k-50k",
-      message: "Looking for a new corporate website.",
-      source: "Google",
-      locale: "ar",
-      landing_page: "/",
-      status: "new",
-      visitor_id: DEMO_VISITOR_ID_1,
-      session_id: DEMO_SESSION_ID_1
-    },
-    {
-      id: DEMO_LEAD_ID_2,
-      name: "Sarah Smith",
-      email: "sarah@example.com",
-      phone: "+971500000000",
-      company: "Design Studio",
-      service: "branding",
-      budget: "under-10k",
-      message: "Need a new logo.",
-      source: "Direct",
-      locale: "en",
-      landing_page: "/about",
-      status: "contacted",
-      visitor_id: DEMO_VISITOR_ID_2,
-      session_id: DEMO_SESSION_ID_2
-    },
-    {
-      id: DEMO_LEAD_ID_3,
-      name: "Omar Ali",
-      email: "omar@example.com",
-      phone: "+96510000000",
-      company: "Startup Co",
-      service: "digital-marketing",
-      budget: "50k-plus",
-      message: "Full digital marketing campaign needed.",
-      source: "LinkedIn",
-      locale: "ar",
-      landing_page: "/services",
-      status: "qualified",
-      visitor_id: null,
-      session_id: null
-    }
-  ];
-
-  for (const lead of leads) {
-    const { error } = await supabase.from("leads").upsert(lead);
+  
+  for (const lead of mockLeads) {
+    const { error } = await supabase.from("leads").insert({
+      name: lead.name,
+      company: lead.company,
+      service: lead.service,
+      status: lead.status.toLowerCase(),
+      source: lead.source,
+      locale: lead.locale,
+      created_at: lead.date
+    });
     if (error) console.error("Error upserting lead:", error);
   }
 }

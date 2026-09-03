@@ -15,12 +15,16 @@ const CaseStudyMetaSection = dynamic(() => import("@/components/sections/work/Ca
 const WorkResultsSection = dynamic(() => import("@/components/sections/work/WorkResultsSection").then(mod => mod.WorkResultsSection));
 const CaseStudyTestimonialSlider = dynamic(() => import("@/components/sections/work/CaseStudyTestimonialSlider").then(mod => mod.CaseStudyTestimonialSlider));
 const RelatedProjectsSection = dynamic(() => import("@/components/sections/work/RelatedProjectsSection").then(mod => mod.RelatedProjectsSection));
-import { getWorkProject, getWorkContent, getHomeContent, getNavigation, getFooter, getAllProjectsStatic } from "@/lib/api";
 import { Locale } from "@/data/types";
 import { getMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyTracker } from "@/components/analytics/CaseStudyTracker";
 import { CtaSection } from "@/components/sections/home/CtaSection";
+
+import { workContent } from "@/data/work";
+import { homeContent } from "@/data/home";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -32,11 +36,11 @@ interface PageProps {
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // Use the bare public client — no cookies, safe at build time.
-  const projects = await getAllProjectsStatic();
+  const arProjects = workContent.ar.selectedWork.projects;
+  const enProjects = workContent.en.selectedWork.projects;
   
-  const arParams = projects.map((p) => ({ lang: "ar", slug: p.slug }));
-  const enParams = projects.map((p) => ({ lang: "en", slug: p.slug }));
+  const arParams = arProjects.map((p) => ({ lang: "ar", slug: p.slug }));
+  const enParams = enProjects.map((p) => ({ lang: "en", slug: p.slug }));
   
   return [...arParams, ...enParams];
 }
@@ -45,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   const slug = resolvedParams?.slug;
-  const project = await getWorkProject(slug, lang);
+  const project = workContent[lang].selectedWork.projects.find(p => p.slug === slug);
 
   if (!project) {
     return {
@@ -67,20 +71,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
   const slug = resolvedParams?.slug;
-  const project = await getWorkProject(slug, lang);
+  const project = workContent[lang].selectedWork.projects.find(p => p.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const workContent = await getWorkContent(lang);
-  const navContent = await getNavigation(lang);
-  const footerContent = await getFooter(lang);
-  const homeContentData = await getHomeContent(lang);
-
-  if (!project) {
-    notFound();
-  }
+  const workContentData = workContent[lang];
+  const navContent = navigationContent[lang];
+  const footerContentData = footerContent[lang];
+  const homeSections = homeContent[lang];
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketing-flash.com";
   const projectUrl = `${siteUrl}/${lang}/work/${project.slug}`;
@@ -145,11 +145,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {project.metaPerformance && <CaseStudyMetaSection content={project.metaPerformance} lang={lang} />}
         {project.results && <WorkResultsSection content={project.results} />}
         {project.testimonials && <CaseStudyTestimonialSlider content={project.testimonials} lang={lang} />}
-        <RelatedProjectsSection currentProjectSlug={project.slug} allProjects={workContent?.selectedWork?.projects ?? []} lang={lang} />
-        <CtaSection content={homeContentData.cta} />
+        <RelatedProjectsSection currentProjectSlug={project.slug} allProjects={workContentData.selectedWork.projects} lang={lang} />
+        <CtaSection content={homeSections.cta} />
       </main>
       
-      <Footer lang={lang} content={footerContent} />
+      <Footer lang={lang} content={footerContentData} />
     </>
   );
 }

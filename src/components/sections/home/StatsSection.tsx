@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 
 interface StatsSectionProps {
-  content: HomeContent["stats"];
+  content: HomeContentData["stats"];
 }
 
 export const StatsSection = ({ content }: StatsSectionProps) => {

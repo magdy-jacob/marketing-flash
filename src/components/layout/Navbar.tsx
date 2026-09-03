@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Container } from "./Container";
 import { useGsap } from "@/hooks/useGsap";
-import { Locale, NavigationContent } from "@/data/types";
+import { Locale, NavigationContentData } from "@/data/types";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 
 interface NavbarProps {
-  content: NavigationContent;
+  content: NavigationContentData;
   currentLang: Locale;
   ctaLink?: string;
 }

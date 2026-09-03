@@ -5,11 +5,11 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { useGsap } from "@/hooks/useGsap";
-import { HomeContent } from "@/data/types";
+import { HomeContentData } from "@/data/types";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 interface HeroSectionProps {
-  content: HomeContent["hero"];
+  content: HomeContentData["hero"];
 }
 
 export const HeroSection = ({ content }: HeroSectionProps) => {

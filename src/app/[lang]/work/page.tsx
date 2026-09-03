@@ -1,5 +1,4 @@
 import { Locale } from "@/data/types";
-import { getPageSections, getPublishedProjects, getPageSeo, getNavigation, getFooter } from "@/lib/api";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaSection } from "@/components/sections/home/CtaSection";
@@ -14,18 +13,21 @@ const WorkStatementSection = dynamic(() => import("@/components/sections/work/Wo
 
 import { getMetadata } from "@/lib/seo";
 
+import { workContent } from "@/data/work";
+import { homeContent } from "@/data/home";
+import { navigationContent } from "@/data/navigation";
+import { footerContent } from "@/data/footer";
+
 export const generateMetadata = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
   const resolvedParams = await params;
   const lang = resolvedParams?.lang || "ar";
-  const seo = await getPageSeo("work", lang);
   
-  // Fallback to section description if seo_description is missing
-  const sections = await getPageSections("work", lang);
-  const defaultTitle = lang === "ar" ? "Marketing Flash" : "Marketing Flash";
+  const sections = workContent[lang];
+  const defaultTitle = lang === "ar" ? "أعمالنا | Marketing Flash" : "Our Work | Marketing Flash";
     
   return getMetadata({
-    title: seo.seo_title || defaultTitle,
-    description: seo.seo_description || sections.hero?.description || "",
+    title: defaultTitle,
+    description: sections.hero?.description || "",
     locale: lang,
     path: "/work",
   });
@@ -34,17 +36,11 @@ export const generateMetadata = async ({ params }: { params: Promise<{ lang: Loc
 export default async function Work({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
   const lang = (resolvedParams?.lang || "ar") as Locale;
-  const sections = await getPageSections("work", lang);
-  const homeSections = await getPageSections("home", lang);
-  const navContent = await getNavigation(lang);
-  const footerContent = await getFooter(lang);
-
-  // Reconstruct relational data
-  const projects = await getPublishedProjects(lang);
-  const selectedWorkContent = {
-    ...sections.selectedWork,
-    projects: projects
-  };
+  
+  const sections = workContent[lang];
+  const homeSections = homeContent[lang];
+  const navContent = navigationContent[lang];
+  const footerContentData = footerContent[lang];
 
   return (
     <main className="flex flex-col min-h-screen bg-brand-white">
@@ -52,7 +48,7 @@ export default async function Work({ params }: { params: Promise<{ lang: string 
       
       <WorkHeroSection content={sections.hero} />
       
-      <SelectedWorkSection content={selectedWorkContent} />
+      <SelectedWorkSection content={sections.selectedWork} />
       
       <WorkProcessSection content={sections.processAfterPublishing} />
       
@@ -64,7 +60,7 @@ export default async function Work({ params }: { params: Promise<{ lang: string 
       
       <CtaSection content={homeSections.cta} />
       
-      <Footer content={footerContent} lang={lang} />
+      <Footer content={footerContentData} lang={lang} />
     </main>
   );
 }
