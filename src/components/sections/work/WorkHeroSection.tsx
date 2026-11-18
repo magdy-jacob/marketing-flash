@@ -36,7 +36,7 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
       const tl = gsap.timeline();
 
       // Background Flash text reveal
-      tl.fromTo(".bg-flash-text", 
+      tl.fromTo(".bg-flash-text",
         { opacity: 0, y: 50 },
         { opacity: 0.03, y: 0, duration: 1.5, ease: "power3.out" }
       );
@@ -51,12 +51,12 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
       // Image reveal with diagonal chamfer (clip-path)
       if (imageRef.current) {
         tl.fromTo(imageRef.current,
-          { 
+          {
             clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
             scale: 1.05,
             opacity: 0
           },
-          { 
+          {
             clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 0% 100%)",
             scale: 1,
             opacity: 1,
@@ -80,8 +80,8 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
   }, []);
 
   return (
-    <Section 
-      ref={sectionRef} 
+    <Section
+      ref={sectionRef}
       className="relative min-h-[100vh] pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden flex items-center"
       noContainer
     >
@@ -93,14 +93,14 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
       </div>
 
       <Container className="relative z-10 w-full h-full">
-        
+
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-12 lg:gap-16">
-          
+
           {/* Right Side: Typography (DOM first, appears right in RTL) */}
           <div ref={textRef} className="w-full lg:w-[55%] flex flex-col justify-center">
-            
+
             <h1 className="flex flex-col gap-1 lg:gap-2 mb-8 leading-none">
-              <span className="hero-text-line text-5xl md:text-6xl lg:text-7xl font-black text-brand-black tracking-tight">
+              <span className="hero-text-line text-4xl md:text-5xl lg:text-6xl font-black text-brand-black tracking-tight">
                 {content.titleLine1}
               </span>
               <span className="hero-text-line text-5xl md:text-6xl lg:text-7xl font-black text-brand-gray/80 tracking-tight">
@@ -115,7 +115,7 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
               {content.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+            <div className="flex flex-wrap items-center gap-12 lg:gap-6">
               <MagneticButton className="cta-btn inline-block cursor-none">
                 <Link href="#selected-work" onClick={handleScrollToStory} className="hero-cta bg-brand-orange text-brand-white font-bold text-base lg:text-lg px-8 py-4 lg:py-5 rounded-[3px] w-full sm:w-auto text-center transition-transform hover:-translate-y-1 block">
                   <button>
@@ -123,26 +123,26 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
                   </button>
                 </Link>
               </MagneticButton>
-            <MagneticButton className="cta-btn inline-block cursor-none">
-              <Link href={`/${lang}/contact`}  className="hero-cta border-1 solid rounded-sm border-brand-black text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5  rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
-                <button>
-                  {content.ctaSecondary}
-                </button>
-              </Link>
-            </MagneticButton>
+              <MagneticButton className="cta-btn inline-block cursor-none">
+                <Link href={`/${lang}/contact`} className="hero-cta border-1 solid rounded-sm border-brand-black text-brand-black font-semibold text-base lg:text-lg px-8 py-4 lg:py-5  rounded-[3px] w-full sm:w-auto text-center transition-colors hover:bg-brand-black hover:text-brand-white">
+                  <button>
+                    {content.ctaSecondary}
+                  </button>
+                </Link>
+              </MagneticButton>
             </div>
-            
+
           </div>
 
           {/* Left Side: Image (DOM second, appears left in RTL) */}
           <div className="w-full lg:w-[40%] relative mt-8 lg:mt-0 flex lg:items-center">
-            
+
             {/* Thin diagonal orange line accent crossing behind the image */}
             <div className="absolute top-[30%] -right-1/4 w-[150%] h-[1px] bg-brand-orange/40 -rotate-12 z-0 hidden lg:block" />
             <div className="absolute bottom-[20%] -left-1/4 w-[150%] h-[1px] bg-brand-orange/40 -rotate-12 z-0 hidden lg:block" />
-            
-            <div 
-              ref={imageRef} 
+
+            <div
+              ref={imageRef}
               className="relative w-full aspect-[4/5] xl:aspect-[3/4] z-10 opacity-0 overflow-hidden bg-brand-black/5"
             >
               <Image
@@ -153,7 +153,7 @@ export const WorkHeroSection = ({ content }: WorkHeroSectionProps) => {
                 className="object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-out scale-105 hover:scale-100"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
-              
+
               {/* Overlay gradient to ensure it blends nicely with bg */}
               <div className="absolute inset-0 bg-brand-black/5 mix-blend-multiply pointer-events-none" />
             </div>

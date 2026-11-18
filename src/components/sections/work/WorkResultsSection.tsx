@@ -19,7 +19,7 @@ export function WorkResultsSection({ content }: WorkResultsSectionProps) {
   useEffect(() => {
     // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    
+
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
@@ -64,10 +64,10 @@ export function WorkResultsSection({ content }: WorkResultsSectionProps) {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full bg-brand-white py-24 lg:py-40">
+    <section ref={sectionRef} className="w-full bg-brand-white px-4 md:px-8 lg:px-0 py-24 lg:py-40">
       <div className="mx-auto max-w-[90%] 2xl:max-w-7xl flex flex-col items-center">
         {/* Heading */}
-        <h2 
+        <h2
           ref={headingRef}
           className="text-4xl md:text-5xl lg:text-7xl font-bold text-brand-black mb-16 lg:mb-24 text-center"
         >
@@ -75,19 +75,18 @@ export function WorkResultsSection({ content }: WorkResultsSectionProps) {
         </h2>
 
         {/* Metrics Grid */}
-        <div 
+        <div
           ref={metricsRef}
           className="w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-16 md:gap-8"
         >
           {content.metrics.map((metric, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="flex flex-col items-center text-center w-full md:w-1/3"
             >
-              <div 
-                className={`text-6xl md:text-7xl lg:text-[100px] xl:text-[120px] font-bold leading-none mb-4 md:mb-6 ${
-                  metric.highlighted ? "text-brand-orange" : "text-brand-black"
-                }`}
+              <div
+                className={`text-6xl md:text-6xl lg:text-[80px] xl:text-[100px] font-bold leading-none mb-4 md:mb-6 ${metric.highlighted ? "text-brand-orange" : "text-brand-black"
+                  }`}
                 style={{
                   fontVariantNumeric: "tabular-nums",
                 }}

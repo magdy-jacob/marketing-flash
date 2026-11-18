@@ -47,27 +47,27 @@ export function WorkStatementSection({ content }: WorkStatementSectionProps) {
   }, []);
 
   return (
-    <section 
-      ref={sectionRef} 
+    <section
+      ref={sectionRef}
       className="w-full bg-brand-black-pure text-brand-white py-32 lg:py-48"
     >
-      <div 
+      <div
         ref={containerRef}
         className="mx-auto max-w-[90%] md:max-w-4xl 2xl:max-w-5xl flex flex-col items-center text-center"
       >
-        <h2 
+        <h2
           ref={headingRef}
           className="text-5xl md:text-7xl lg:text-[100px] font-bold leading-[1.1] mb-8 md:mb-12"
         >
           {content.heading}{" "}
           <span className="text-brand-orange">
-            {content.highlight} 
+            {content.highlight}
           </span>
         </h2>
-        
-        <p 
+
+        <p
           ref={descRef}
-          className="text-brand-gray text-lg md:text-xl lg:text-2xl leading-relaxed max-w-3xl"
+          className="text-brand-gray text-lg md:text-xl lg:text-2xl leading-relaxed max-w-3xl px-8 lg:px-0"
         >
           {content.description}
         </p>

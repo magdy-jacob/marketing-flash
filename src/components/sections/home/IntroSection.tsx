@@ -22,34 +22,66 @@ export const IntroSection = ({ content }: IntroSectionProps) => {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          end: "top 35%",
-          scrub: 1,
-        }
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 35%",
+            scrub: 1,
+          }
+        });
+
+        // 1. Heading fades and slides left
+        tl.fromTo(".statement-heading-line",
+          { opacity: 0, x: -100 },
+          { opacity: 1, x: 0, stagger: 0.1 }
+        );
+
+        // 2. Supporting text fades and slides right
+        tl.fromTo(".statement-subtext",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          "<"
+        );
+
+        // 3. Orange CTA appears
+        tl.fromTo(".statement-cta",
+          { opacity: 0 },
+          { opacity: 1 },
+          "<0.2"
+        );
       });
 
-      // 1. Heading fades and slides left
-      tl.fromTo(".statement-heading-line",
-        { opacity: 0, x: -100 },
-        { opacity: 1, x: 0, stagger: 0.1 }
-      );
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 45%",
+            scrub: 1,
+          }
+        });
 
-      // 2. Supporting text fades and slides right
-      tl.fromTo(".statement-subtext",
-        { opacity: 0, x: 100 },
-        { opacity: 1, x: 0 },
-        "<"
-      );
+        tl.fromTo(".statement-heading-line",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, stagger: 0.1 }
+        );
 
-      // 3. Orange CTA appears
-      tl.fromTo(".statement-cta",
-        { opacity: 0 },
-        { opacity: 1 },
-        "<0.2"
-      );
+        tl.fromTo(".statement-subtext",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0 },
+          "<0.2"
+        );
+
+        tl.fromTo(".statement-cta",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0 },
+          "<0.2"
+        );
+      });
 
     }, sectionRef);
 

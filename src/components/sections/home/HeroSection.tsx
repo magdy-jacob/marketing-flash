@@ -20,56 +20,89 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
     if (!sectionRef.current || !heroRef.current) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+      const mm = gsap.matchMedia();
 
-      // Image reveal with smooth chamfer animation
-      tl.fromTo(".hero-image",
-        { 
-          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%, 0% 0%)", 
-          scale: 1.05, 
-          opacity: 0 
-        },
-        { 
-          clipPath: "polygon(2rem 0%, 100% 0%, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0% 100%, 0% 2rem)", 
-          scale: 1, 
-          opacity: 1, 
-          duration: 1.5, 
-          ease: "power3.inOut" 
-        },
-        "+=0.2"
-      );
+      // Desktop animation (Screens > 768px)
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline();
 
-      // Top box reveal (Slides in from the right)
-      tl.fromTo(".hero-top-box",
-        { opacity: 0, x: 30 },
-        { opacity: 1, x: 0, duration: 1, ease: "power3.out" },
-        "-=1.0"
-      );
+        // Image reveal with smooth chamfer animation
+        tl.fromTo(".hero-image",
+          {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 100% 100%, 0% 100%, 0% 0%)",
+            scale: 1.05,
+            opacity: 0
+          },
+          {
+            clipPath: "polygon(2rem 0%, 100% 0%, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0% 100%, 0% 2rem)",
+            scale: 1,
+            opacity: 1,
+            duration: 1.5,
+            ease: "power3.inOut"
+          },
+          "+=0.2"
+        );
 
-      // Bottom box reveal (Slides in from the left)
-      tl.fromTo(".hero-bottom-box",
-        { opacity: 0, x: -30 },
-        { opacity: 1, x: 0, duration: 1, ease: "power3.out" },
-        "-=0.8"
-      );
+        // Top box reveal (Slides in from the right)
+        tl.fromTo(".hero-top-box",
+          { opacity: 0, x: 30 },
+          { opacity: 1, x: 0, duration: 1, ease: "power3.out" },
+          "-=1.0"
+        );
 
-      // Bottom stats reveal
-      tl.fromTo(".hero-bottom-stats > div",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power2.out" },
-        "-=0.5"
-      );
+        // Bottom box reveal (Slides in from the left)
+        tl.fromTo(".hero-bottom-box",
+          { opacity: 0, x: -30 },
+          { opacity: 1, x: 0, duration: 1, ease: "power3.out" },
+          "-=0.8"
+        );
 
-      // Hero exit animation tied to scroll
-      gsap.to(heroRef.current, {
-        opacity: 0,
-        x: -100,
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        }
+        // Bottom stats reveal
+        tl.fromTo(".hero-bottom-stats > div",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power2.out" },
+          "-=0.5"
+        );
+
+        // Hero exit animation tied to scroll
+        gsap.to(heroRef.current, {
+          opacity: 0,
+          x: -100,
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          }
+        });
+      });
+
+      // Mobile animation (Screens <= 768px): purely vertical (y), NO horizontal movement (x)
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline();
+
+        tl.fromTo(".hero-image",
+          { opacity: 0, scale: 0.98 },
+          { opacity: 1, scale: 1, duration: 1, ease: "power2.out" }
+        );
+
+        tl.fromTo(".hero-top-box",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+          "-=0.6"
+        );
+
+        tl.fromTo(".hero-bottom-box",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+          "-=0.6"
+        );
+
+        tl.fromTo(".hero-bottom-stats > div",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" },
+          "-=0.4"
+        );
       });
 
     }, sectionRef);
@@ -80,9 +113,9 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   return (
     <Section ref={sectionRef} className="relative min-h-[100vh] lg:min-h-[calc(100vh-140px)] pt-32 pb-24 lg:pt-40 lg:pb-0 bg-brand-white overflow-hidden">
       <Container className="relative h-full flex flex-col justify-start lg:justify-center">
-        
+
         <div ref={heroRef} className="relative w-full max-w-6xl mx-auto lg:mt-16">
-          
+
           {/* Top Start Text Box (Logical) */}
           <div className="hero-top-box lg:absolute lg:top-0 lg:start-0 lg:-translate-y-1/2 bg-brand-white z-10 lg:pe-12 lg:ps-4 py-4 mb-6 lg:mb-0">
             <h1 className="text-4xl md:text-5xl lg:text-5xl xl:text-7xl font-extrabold text-brand-black leading-tight">
@@ -111,12 +144,12 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               <div className="w-16 lg:w-24 xl:w-32 h-[2px] bg-brand-orange" />
             </div>
           </div>
-          
+
         </div>
 
         {/* Bottom Stats and Info Row */}
         <div className="hero-bottom-stats w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between mt-24 lg:mt-32 gap-12 lg:gap-8">
-          
+
           {/* Stats */}
           <div className="flex items-center gap-8 lg:gap-12">
             <div>
@@ -131,8 +164,8 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           </div>
 
           {/* Circle Button / Graphic */}
-          <MagneticButton 
-            className="flex items-center group relative w-48 h-16 cursor-none" 
+          <MagneticButton
+            className="flex items-center group relative w-48 h-16 cursor-none"
             role="button"
             data-cursor="button"
           >
@@ -148,9 +181,9 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <div className="max-w-md text-sm text-brand-gray leading-relaxed text-center lg:text-start">
             {content.description}
           </div>
-          
+
         </div>
-        
+
       </Container>
     </Section>
   );

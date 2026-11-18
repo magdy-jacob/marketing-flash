@@ -20,31 +20,59 @@ export const ServicesSection = ({ content }: ServicesSectionProps) => {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          end: "top 25%",
-          scrub: 1,
-        }
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 25%",
+            scrub: 1,
+          }
+        });
+
+        // 1. Heading slides from right
+        tl.fromTo(".services-heading-black", { opacity: 0, x: 100 }, { opacity: 1, x: 0 });
+        tl.fromTo(".services-heading-gray", { opacity: 0, x: 100 }, { opacity: 1, x: 0 }, "<");
+
+        // 2. Supporting text slides from left
+        tl.fromTo(".services-desc", { opacity: 0, x: -100 }, { opacity: 1, x: 0 }, "<");
+
+        // 3. Divider
+        tl.fromTo(".services-divider", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1 }, "<");
+
+        // 4. Services (staggered upward)
+        tl.fromTo(".service-item", 
+          { opacity: 0, y: 40 }, 
+          { opacity: 1, y: 0, stagger: 0.1 }, 
+          "<0.2"
+        );
       });
 
-      // 1. Heading slides from right
-      tl.fromTo(".services-heading-black", { opacity: 0, x: 100 }, { opacity: 1, x: 0 });
-      tl.fromTo(".services-heading-gray", { opacity: 0, x: 100 }, { opacity: 1, x: 0 }, "<");
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 45%",
+            scrub: 1,
+          }
+        });
 
-      // 2. Supporting text slides from left
-      tl.fromTo(".services-desc", { opacity: 0, x: -100 }, { opacity: 1, x: 0 }, "<");
+        tl.fromTo(".services-heading-black", { opacity: 0, y: 25 }, { opacity: 1, y: 0 });
+        tl.fromTo(".services-heading-gray", { opacity: 0, y: 25 }, { opacity: 1, y: 0 }, "<");
 
-      // 3. Divider
-      tl.fromTo(".services-divider", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1 }, "<");
+        tl.fromTo(".services-desc", { opacity: 0, y: 20 }, { opacity: 1, y: 0 }, "<0.1");
 
-      // 4. Services (staggered upward)
-      tl.fromTo(".service-item", 
-        { opacity: 0, y: 40 }, 
-        { opacity: 1, y: 0, stagger: 0.1 }, 
-        "<0.2"
-      );
+        tl.fromTo(".services-divider", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1 }, "<");
+
+        tl.fromTo(".service-item", 
+          { opacity: 0, y: 20 }, 
+          { opacity: 1, y: 0, stagger: 0.1 }, 
+          "<0.2"
+        );
+      });
 
     }, sectionRef);
 

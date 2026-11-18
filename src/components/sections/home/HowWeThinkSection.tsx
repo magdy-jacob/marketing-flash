@@ -17,23 +17,47 @@ export const HowWeThinkSection = ({ content }: HowWeThinkSectionProps) => {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          end: "top 25%",
-          scrub: 1,
-        }
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 25%",
+            scrub: 1,
+          }
+        });
+
+        tl.fromTo(".process-heading", { opacity: 0, x: 100 }, { opacity: 1, x: 0 });
+        tl.fromTo(".process-desc", { opacity: 0, x: 100 }, { opacity: 1, x: 0 }, "<");
+
+        tl.fromTo(".process-number", { opacity: 0, x: -50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<0.1");
+        tl.fromTo(".process-marker", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
+        tl.fromTo(".process-title", { opacity: 0, x: 50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<");
+        tl.fromTo(".process-item-desc", { opacity: 0, x: 50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<");
+        tl.fromTo("#process-line", { opacity: 0 }, { opacity: 1 }, "<");
       });
 
-      tl.fromTo(".process-heading", { opacity: 0, x: 100 }, { opacity: 1, x: 0 });
-      tl.fromTo(".process-desc", { opacity: 0, x: 100 }, { opacity: 1, x: 0 }, "<");
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 45%",
+            scrub: 1,
+          }
+        });
 
-      tl.fromTo(".process-number", { opacity: 0, x: -50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<0.1");
-      tl.fromTo(".process-marker", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
-      tl.fromTo(".process-title", { opacity: 0, x: 50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<");
-      tl.fromTo(".process-item-desc", { opacity: 0, x: 50 }, { opacity: 1, x: 0, stagger: 0.1 }, "<");
-      tl.fromTo("#process-line", { opacity: 0 }, { opacity: 1 }, "<");
+        tl.fromTo(".process-heading", { opacity: 0, y: 25 }, { opacity: 1, y: 0 });
+        tl.fromTo(".process-desc", { opacity: 0, y: 20 }, { opacity: 1, y: 0 }, "<0.1");
+
+        tl.fromTo(".process-number", { opacity: 0, y: 15 }, { opacity: 1, y: 0, stagger: 0.1 }, "<0.1");
+        tl.fromTo(".process-marker", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
+        tl.fromTo(".process-title", { opacity: 0, y: 15 }, { opacity: 1, y: 0, stagger: 0.1 }, "<");
+        tl.fromTo(".process-item-desc", { opacity: 0, y: 15 }, { opacity: 1, y: 0, stagger: 0.1 }, "<");
+        tl.fromTo("#process-line", { opacity: 0 }, { opacity: 1 }, "<");
+      });
 
     }, sectionRef);
 

@@ -42,9 +42,11 @@ export default function TeamPage() {
 
   const handleSave = async (data: any) => {
     if (editingMember) {
-      await updateTeamMember(editingMember.id, data);
+      const res = await updateTeamMember(editingMember.id, data);
+      if (!res.success) throw new Error(res.error);
     } else {
-      await createTeamMember(data);
+      const res = await createTeamMember(data);
+      if (!res.success) throw new Error(res.error);
     }
     await fetchMembers();
   };
@@ -54,7 +56,8 @@ export default function TeamPage() {
     
     setDeletingId(id);
     try {
-      await deleteTeamMember(id);
+      const res = await deleteTeamMember(id);
+      if (!res.success) throw new Error(res.error);
       setMembers(members.filter(m => m.id !== id));
     } catch (err: any) {
       alert(err.message);

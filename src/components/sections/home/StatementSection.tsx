@@ -17,31 +17,63 @@ export const StatementSection = ({ content }: StatementSectionProps) => {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          end: "top 35%",
-          scrub: 1,
-        }
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 35%",
+            scrub: 1,
+          }
+        });
+
+        tl.fromTo(".statement-label",
+          { opacity: 0, x: -50 },
+          { opacity: 1, x: 0 }
+        );
+
+        tl.fromTo(".statement-line-white",
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0 },
+          "<"
+        );
+
+        tl.fromTo(".statement-line-orange",
+          { opacity: 0, x: -100 },
+          { opacity: 1, x: 0 },
+          "<"
+        );
       });
 
-      tl.fromTo(".statement-label",
-        { opacity: 0, x: -50 },
-        { opacity: 1, x: 0 }
-      );
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "top 45%",
+            scrub: 1,
+          }
+        });
 
-      tl.fromTo(".statement-line-white",
-        { opacity: 0, x: 100 },
-        { opacity: 1, x: 0 },
-        "<"
-      );
+        tl.fromTo(".statement-label",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0 }
+        );
 
-      tl.fromTo(".statement-line-orange",
-        { opacity: 0, x: -100 },
-        { opacity: 1, x: 0 },
-        "<"
-      );
+        tl.fromTo(".statement-line-white",
+          { opacity: 0, y: 25 },
+          { opacity: 1, y: 0 },
+          "<0.1"
+        );
+
+        tl.fromTo(".statement-line-orange",
+          { opacity: 0, y: 25 },
+          { opacity: 1, y: 0 },
+          "<0.1"
+        );
+      });
 
     }, sectionRef);
 

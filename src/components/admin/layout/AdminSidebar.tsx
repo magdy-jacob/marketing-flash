@@ -35,10 +35,6 @@ const NAVIGATION = [
     { name: "Work", href: "/admin/pages/work", icon: FileText },
     { name: "Contact", href: "/admin/pages/contact", icon: FileText }
   ]},
-  { group: "CONTENT", items: [
-    { name: "Projects", href: "/admin/projects", icon: FolderKanban },
-    { name: "Team", href: "/admin/team", icon: Users }
-  ]},
   { group: "BUSINESS", items: [
     { name: "Leads", href: "/admin/leads", icon: Mail }
   ]},
